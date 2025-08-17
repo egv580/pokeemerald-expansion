@@ -907,7 +907,7 @@
 #define ITEM_BIKE_VOUCHER 748
 #define ITEM_GOLD_TEETH 749
 #define ITEM_CARD_KEY 750
-#define ITEM_LIFT_KEY 751
+#define ITEM_GOLDEN_REPEL 751
 #define ITEM_SILPH_SCOPE 752
 #define ITEM_TRI_PASS 753
 #define ITEM_RAINBOW_PASS 754
@@ -993,11 +993,15 @@
 #define ITEM_POKESHI_DOLL 827
 
 #define ITEM_STRANGE_BALL 828
+#define ITEM_FLOATY_BALLOON 829
+#define ITEM_ISLANDS_TICKET 830
+#define ITEM_EMERALD 831
+#define ITEM_FAKE_EMERALD 832
 
 // HOPO BERRY
 // LEGEND PLATE
 
-#define ITEMS_COUNT 829
+#define ITEMS_COUNT 833
 #define ITEM_FIELD_ARROW ITEMS_COUNT
 
 // A special item id associated with "Cancel"/"Exit" etc. in a list of items or decorations

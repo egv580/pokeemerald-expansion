@@ -10,7 +10,7 @@ Route104_PrettyPetalFlowerShop_OnTransition:
 	end
 
 Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner::
-	setobjectxyperm LOCALID_FLOWER_SHOP_OWNER, 4, 6
+	setobjectxyperm 0, 4, 6
 	end
 
 Route104_PrettyPetalFlowerShop_EventScript_ShopOwner::
@@ -57,7 +57,9 @@ Route104_PrettyPetalFlowerShop_Pokemart_Plants:
 	.2byte DECOR_COLORFUL_PLANT
 	.2byte DECOR_BIG_PLANT
 	.2byte DECOR_GORGEOUS_PLANT
-	pokemartlistend
+	.2byte DECOR_NONE
+	release
+	end
 
 Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl::
 	lock

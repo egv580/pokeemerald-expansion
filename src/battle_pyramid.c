@@ -417,9 +417,10 @@ static const u8 sPickupItemSlots[][2] =
 
 static const u8 sPickupItemOffsets[FRONTIER_STAGES_PER_CHALLENGE] = {0, 9, 18, 27, 36, 45, 54};
 
-static const struct PyramidTrainerEncounterMusic sTrainerClassEncounterMusic[54] =
+static const struct PyramidTrainerEncounterMusic sTrainerClassEncounterMusic[55] =
 {
-    {TRAINER_CLASS_TEAM_AQUA, TRAINER_ENCOUNTER_MUSIC_AQUA},
+    {TRAINER_CLASS_BRANCH_LEADER, TRAINER_ENCOUNTER_MUSIC_MAGMA},
+    {TRAINER_CLASS_MINING, TRAINER_ENCOUNTER_MUSIC_MAGMA},
     {TRAINER_CLASS_AQUA_ADMIN, TRAINER_ENCOUNTER_MUSIC_AQUA},
     {TRAINER_CLASS_AQUA_LEADER, TRAINER_ENCOUNTER_MUSIC_AQUA},
     {TRAINER_CLASS_AROMA_LADY, TRAINER_ENCOUNTER_MUSIC_FEMALE},
@@ -1651,6 +1652,20 @@ u8 CurrentBattlePyramidLocation(void)
         return PYRAMID_LOCATION_TOP;
     else
         return PYRAMID_LOCATION_NONE;
+}
+
+u8 InMeteorFalls(void)
+{
+    if (gMapHeader.mapLayoutId == LAYOUT_METEOR_FALLS_1F_1R)
+        return 1;
+    else if (gMapHeader.mapLayoutId == LAYOUT_METEOR_FALLS_1F_2R)
+        return 1;
+    else if (gMapHeader.mapLayoutId == LAYOUT_METEOR_FALLS_B1F_1R)
+        return 1;
+    else if (gMapHeader.mapLayoutId == LAYOUT_METEOR_FALLS_B1F_2R)
+        return 1;
+    else
+        return FALSE;
 }
 
 bool8 InBattlePyramid_(void)

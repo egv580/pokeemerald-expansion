@@ -1,0 +1,348 @@
+raw `
+.set LOCALID_BRANCH_LEADER, 1
+.set LOCALID_GOON, 2
+
+UnknownTunnelBossRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, UnknownTunnelBossRoom_OnLoad
+	.byte 0
+
+UnknownTunnelBossRoom_OnLoad:
+	call UnknownTunnelBossRoom_EventScript_SetFlashLevel
+	end
+
+UnknownTunnelBossRoom_EventScript_SetFlashLevel::
+	goto_if_eq VAR_UNKNOWN_TUNNEL_STATE, 1, UnknownTunnelBossRoom_EventScript_SetLightsOff
+	goto_if_eq VAR_UNKNOWN_TUNNEL_STATE, 0, UnknownTunnelBossRoom_EventScript_SetFullLights
+	goto UnknownTunnelBossRoom_EventScript_SetFullLights
+
+UnknownTunnelBossRoom_EventScript_SetFullLights::
+	animateflash 0
+	setflashlevel 0
+	return
+
+UnknownTunnelBossRoom_EventScript_SetLightsOff::
+	animateflash 2
+	setflashlevel 2
+	setvar VAR_UNKNOWN_TUNNEL_STATE, 2
+	return
+
+UnknownTunnelBossRoomScript_PostBattle::
+	applymovement LOCALID_BRANCH_LEADER, UnknownTunnelBossRoomMvmt_BranchLeaderStepBack
+
+
+UnknownTunnelBossRoomTxt_Goon_ItWasHer:
+	.string "GOON: It was her! She escaped!$"
+
+UnknownTunnelBossRoomTxt_BranchLeader_OhReallyShe:
+	.string "BRANCH LEADER: Escaped?!\p"
+	.string "What do you mean, escaped? Why\n"
+	.string "didn't you stop her?!$"
+
+UnknownTunnelBossRoomTxt_Goon_SheHadPkmn:
+	.string "GOON: She had a POKéMON with her,\n"
+	.string "sir! She fought off the driver!$"
+
+UnknownTunnelBossRoomTxt_BranchLeader_WhatAboutYou:
+	.string "BRANCH LEADER: Well, what about you?!$"
+
+UnknownTunnelBossRoomTxt_Goon_SheDefeatedMeToo:
+	.string "GOON: She defeated me too...$"
+
+UnknownTunnelBossRoomTxt_Goon_ThereSheIs:
+	.string "GOON: There! There she is!$"
+
+
+UnknownTunnelBossRoomTxt_BranchLeader_Sigh:
+	.string "BRANCH LEADER: Sigh...\p"
+	.string "Just goes to show that you\n"
+	.string "can't rely on anyone as a manager.\p"
+	.string "Apparently we weren't thorough enough\n"
+	.string "and forgot to check for your POKéBALL.\p"
+	.string "But the fun and games stop now.\n"
+	.string "Hand over the POKéMON, and I promise\l"
+	.string "we won't harm it.\p"
+	.string "We'll give it back to you once we\n"
+	.string "arrive at our destination.$"
+
+UnknownTunnelBossRoomTxt_BranchLeader_NoTruck:
+	.string "What?! The truck took off?\p"
+	.string "Grumble...\n"
+	.string "You're really quite something, aren't\l"
+	.string "you?\l"
+	.string "Fine, then, we'll do it the hard way.$"
+
+UnknownTunnelBossRoomText_BranchLeaderIntro:
+	.string "I will say, I admire your tenacity.\n"
+	.string "But we have a lot resting on taking you\l"
+	.string "to where you need to go.\p"
+	.string "And trust me - there's no way back\n"
+	.string "home for you. Not anymore.\p"
+	.string "So get ready!$"
+
+UnknownTunnelBossRoomText_BranchLeaderLose:
+	.string "What...?!$"
+
+UnknownTunnelBossRoomText_BranchLeaderPostBattle:
+	.string "BRANCH LEADER: I don't believe it...\p"
+	.string "The BOSS didn't say you'd be this much\n"
+	.string "trouble...$"
+
+UnknownTunnelBossRoomText_BranchLeaderYouIdiot:
+	.string "You absolute idiot!\p"
+	.string "The one time I give you a special\n"
+	.string "assignment and you blow it!$"
+
+UnknownTunnelBossRoomText_GoonSorrySir:
+	.string "GOON: We're sorry, sir...$"
+
+UnknownTunnelBossRoomText_BranchLeaderDoesntCutIt:
+	.string "BRANCH LEADER: 'Sorry' doesn't make the\n"
+	.string "grass grow!\p"
+	.string "The BOSS needs this partnership, and\n"
+	.string "if we mess it up, we'll be in hot water.\p"
+	.string "The partner was perfectly clear - get\n"
+	.string "rid of the heir, or there's no deal.$"
+
+UnknownTunnelBossRoomText_GoonWhatNow:
+	.string "GOON: But the truck's gone! We've got no\n"
+	.string "transport.$"
+
+UnknownTunnelBossRoomText_BranchLeaderNewPlan:
+	.string "BRANCH LEADER: Grr...\p"
+	.string "No! This isn't over.\n"
+	.string "We don't have to take her to\l"
+	.string "PETALBURG. Not yet, at least.\p"
+	.string "We'll just barricade her in here.\n"
+	.string "Right here in this cave!\p"
+	.string "Until the BOSS and his new\n"
+	.string "associate finish their plan.\p"
+	.string "Fufufu...$"
+
+UnknownTunnelBossRoomTxt_Goon_ILikeThatPlan:
+	.string "GOON: I like that idea, sir!$"
+
+UnknownTunnelBossRoomTxt_Goon_HeyEveryone:
+	.string "GOON: Hey, everyone!\p"
+	.string "Start up the drills! Block the\n"
+	.string "exit!$"
+
+UnknownTunnelBossRoomTxt_BranchLeader_WhereIsShe:
+	.string "BRANCH LEADER: Where is she?$"
+
+UnknownTunnelBossRoomTxt_Goon_WhereIsShe:
+	.string "GOON: Hey, what happened?\p"
+	.string "I can't see anything!$"
+
+UnknownTunnelBossRoomTxt_GoonHeardHerGo:
+	.string "GOON: I heard someone leave\n"
+	.string "the cave!$"
+
+UnknownTunnelBossRoomTxt_BranchLeader_FindHer:
+	.string "BRANCH LEADER: She's out there\n"
+	.string "somewhere! Search the entire\l"
+	.string "route until you find her!$"
+
+UnknownTunnelBossRoomTxt_CantGoBack:
+	.string "I can't go back there...$"
+
+`
+
+script UnknownTunnelBossRoomScript_GoonTattles1 {
+	lock
+    special(SpawnCameraObject)
+    applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraMvmt1)
+    waitmovement(OBJ_EVENT_ID_CAMERA)
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonWalk)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_ItWasHer, MSGBOX_DEFAULT)
+	waitmessage
+	applymovement(LOCALID_BRANCH_LEADER, UnknownTunnelBossRoomMvmt_BranchLeaderWalk)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_OhReallyShe, MSGBOX_DEFAULT)
+	waitmessage
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonWalk)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_SheHadPkmn, MSGBOX_DEFAULT)
+	waitmessage
+	applymovement(LOCALID_BRANCH_LEADER, UnknownTunnelBossRoomMvmt_BranchLeaderWalk)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_WhatAboutYou, MSGBOX_DEFAULT)
+	waitmessage
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonWalk)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_SheDefeatedMeToo, MSGBOX_DEFAULT)
+	//applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraReturn)
+	//waitmovement(OBJ_EVENT_ID_CAMERA)
+	delay(5)
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonSeePlayer)
+	waitmovement(LOCALID_GOON)
+	playse(SE_PIN)
+	applymovement(LOCALID_GOON, Common_Movement_ExclamationMark)
+	waitse
+	msgbox(UnknownTunnelBossRoomTxt_Goon_ThereSheIs, MSGBOX_DEFAULT)
+	waitmessage
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonWalk)
+	waitmovement(LOCALID_GOON)
+	applymovement(localId=LOCALID_BRANCH_LEADER, movements=UnknownTunnelBossRoomMvmt_BranchLeaderApproachPlayer1)
+	applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraReturn)
+	waitmovement(OBJ_EVENT_ID_CAMERA)
+	special(RemoveCameraObject)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_Sigh, MSGBOX_DEFAULT)
+	playse(SE_PIN)
+	applymovement(LOCALID_BRANCH_LEADER, Common_Movement_ExclamationMark)
+	waitse
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_NoTruck, MSGBOX_DEFAULT)
+	//applymovement(localId=LOCALID_BRANCH_LEADER, movements=UnknownTunnelBossRoomMvmt_BranchLeaderApproachPlayer3)
+	setvar(VAR_UNKNOWN_TUNNEL_STATE, 1)
+	waitmessage
+    trainerbattle_single(trainer=TRAINER_BRANCH_LEADER,
+							 music=False,
+							 intro_text=UnknownTunnelBossRoomText_BranchLeaderIntro,
+                             lose_text=UnknownTunnelBossRoomText_BranchLeaderLose,
+                             event_script=UnknownTunnelBossRoomScript_PostBattle
+                             )
+	release
+}
+
+
+script UnknownTunnelBossRoomScript_GoonTattles2 {
+	lock
+    special(SpawnCameraObject)
+    applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraMvmt1)
+    waitmovement(OBJ_EVENT_ID_CAMERA)
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonWalk)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_ItWasHer, MSGBOX_DEFAULT)
+	applymovement(LOCALID_BRANCH_LEADER, UnknownTunnelBossRoomMvmt_BranchLeaderWalk)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_OhReallyShe, MSGBOX_DEFAULT)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_SheHadPkmn, MSGBOX_DEFAULT)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_WhatAboutYou, MSGBOX_DEFAULT)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_SheDefeatedMeToo, MSGBOX_DEFAULT)
+	//applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraReturn)
+	//waitmovement(OBJ_EVENT_ID_CAMERA)
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonSeePlayer)
+	waitmovement(LOCALID_GOON)
+	playse(SE_PIN)
+	applymovement(LOCALID_GOON, Common_Movement_ExclamationMark)
+	waitse
+	msgbox(UnknownTunnelBossRoomTxt_Goon_ThereSheIs, MSGBOX_DEFAULT)
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonWalk)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_Sigh, MSGBOX_DEFAULT)
+	playse(SE_PIN)
+	applymovement(LOCALID_BRANCH_LEADER, Common_Movement_ExclamationMark)
+	waitse
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_NoTruck, MSGBOX_DEFAULT)
+	applymovement(localId=LOCALID_BRANCH_LEADER, movements=UnknownTunnelBossRoomMvmt_BranchLeaderApproachPlayer2)
+	applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraReturn)
+	waitmovement(OBJ_EVENT_ID_CAMERA)
+	special(RemoveCameraObject)
+	setvar(VAR_UNKNOWN_TUNNEL_STATE, 1)
+    trainerbattle_single(trainer=TRAINER_BRANCH_LEADER,
+							 music=False,
+							 intro_text=UnknownTunnelBossRoomText_BranchLeaderIntro,
+                             lose_text=UnknownTunnelBossRoomText_BranchLeaderLose,
+                             event_script=UnknownTunnelBossRoomScript_PostBattle
+                             )
+	release
+}
+
+
+script UnknownTunnelBossRoomScript_GoonTattles3 {
+	lock
+    special(SpawnCameraObject)
+    applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraMvmt1)
+    waitmovement(OBJ_EVENT_ID_CAMERA)
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonWalk)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_ItWasHer, MSGBOX_DEFAULT)
+	applymovement(LOCALID_BRANCH_LEADER, UnknownTunnelBossRoomMvmt_BranchLeaderWalk)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_OhReallyShe, MSGBOX_DEFAULT)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_SheHadPkmn, MSGBOX_DEFAULT)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_WhatAboutYou, MSGBOX_DEFAULT)
+	msgbox(UnknownTunnelBossRoomTxt_Goon_SheDefeatedMeToo, MSGBOX_DEFAULT)
+	//applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraReturn)
+	//waitmovement(OBJ_EVENT_ID_CAMERA)
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonSeePlayer)
+	waitmovement(LOCALID_GOON)
+	playse(SE_PIN)
+	applymovement(LOCALID_GOON, Common_Movement_ExclamationMark)
+	waitse
+	msgbox(UnknownTunnelBossRoomTxt_Goon_ThereSheIs, MSGBOX_DEFAULT)
+	applymovement(LOCALID_GOON, UnknownTunnelBossRoomMvmt_GoonWalk)
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_Sigh, MSGBOX_DEFAULT)
+	playse(SE_PIN)
+	applymovement(LOCALID_BRANCH_LEADER, Common_Movement_ExclamationMark)
+	waitse
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_NoTruck, MSGBOX_DEFAULT)
+	applymovement(localId=LOCALID_BRANCH_LEADER, movements=UnknownTunnelBossRoomMvmt_BranchLeaderApproachPlayer3)
+	applymovement(localId=OBJ_EVENT_ID_CAMERA, movements=UnknownTunnelBossRoomCameraReturn)
+	waitmovement(OBJ_EVENT_ID_CAMERA)
+	special(RemoveCameraObject)
+	setvar(VAR_UNKNOWN_TUNNEL_STATE, 1)
+    trainerbattle_single(trainer=TRAINER_BRANCH_LEADER,
+							 music=False,
+							 intro_text=UnknownTunnelBossRoomText_BranchLeaderIntro,
+                             lose_text=UnknownTunnelBossRoomText_BranchLeaderLose,
+                             event_script=UnknownTunnelBossRoomScript_PostBattle
+                             )
+	release
+}
+
+script UnknownTunnelBossRoomScript_BranchLeaderWhereIsShe {
+	msgbox(UnknownTunnelBossRoomTxt_BranchLeader_WhereIsShe, MSGBOX_NPC)
+}
+
+script UnknownTunnelBossRoomScript_GoonWhereIsShe {
+	msgbox(UnknownTunnelBossRoomTxt_Goon_WhereIsShe, MSGBOX_NPC)
+}
+
+script UnknownTunnelBossRoomScript_MovePlayerBack {
+	applymovement(LOCALID_PLAYER, UnknownTunnelBossRoomMvmt_MovePlayerUp)
+	msgbox(UnknownTunnelBossRoomTxt_CantGoBack, MSGBOX_AUTOCLOSE)
+}
+
+movement UnknownTunnelBossRoomMvmt_MovePlayerUp {
+	walk_up
+}
+
+movement UnknownTunnelBossRoomMvmt_GoonWalk {
+	walk_in_place_right
+}
+
+movement UnknownTunnelBossRoomMvmt_GoonSeePlayer {
+	face_down
+}
+
+movement UnknownTunnelBossRoomMvmt_BossSeePlayer {
+	face_down
+}
+
+movement UnknownTunnelBossRoomMvmt_BranchLeaderWalk {
+	walk_in_place_left
+}
+
+movement UnknownTunnelBossRoomMvmt_BranchLeaderApproachPlayer1 {
+	walk_down * 1
+	walk_left * 2
+	walk_down * 1
+}
+
+movement UnknownTunnelBossRoomMvmt_BranchLeaderApproachPlayer2 {
+	walk_down * 1
+	walk_left * 1
+	walk_down * 1
+}
+
+movement UnknownTunnelBossRoomMvmt_BranchLeaderApproachPlayer3 {
+	walk_down * 2
+}
+
+movement UnknownTunnelBossRoomCameraMvmt1 {
+	walk_up * 2
+}
+
+movement UnknownTunnelBossRoomCameraReturn {
+	walk_down * 2
+}
+
+movement UnknownTunnelBossRoomMvmt_BranchLeaderStepBack {
+	walk_up
+	face_down
+}
+
+text UnknownTunnelBossRoomText_PlayerSmokeBall {
+	format("{PLAYER} used the SMOKE BALL!")
+}

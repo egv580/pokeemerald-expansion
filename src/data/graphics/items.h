@@ -290,6 +290,7 @@ const u16 gItemIconPalette_Repel[] = INCBIN_U16("graphics/items/icon_palettes/re
 const u16 gItemIconPalette_SuperRepel[] = INCBIN_U16("graphics/items/icon_palettes/super_repel.gbapal");
 
 const u16 gItemIconPalette_MaxRepel[] = INCBIN_U16("graphics/items/icon_palettes/max_repel.gbapal");
+const u16 gItemIconPalette_GoldenRepel[] = INCBIN_U16("graphics/items/icon_palettes/golden_repel.gbapal.lz");
 
 const u32 gItemIcon_Lure[] = INCBIN_U32("graphics/items/icons/lure.4bpp.lz");
 const u16 gItemIconPalette_Lure[] = INCBIN_U16("graphics/items/icon_palettes/lure.gbapal");
@@ -1957,6 +1958,8 @@ const u32 gItemIcon_Gem[] = INCBIN_U32("graphics/items/icons/gem.4bpp.lz");
 const u16 gItemIconPalette_Ruby[] = INCBIN_U16("graphics/items/icon_palettes/ruby.gbapal");
 
 const u16 gItemIconPalette_Sapphire[] = INCBIN_U16("graphics/items/icon_palettes/sapphire.gbapal");
+const u16 gItemIconPalette_Emerald[] = INCBIN_U16("graphics/items/icon_palettes/emerald.gbapal.lz");
+const u16 gItemIconPalette_FakeEmerald[] = INCBIN_U16("graphics/items/icon_palettes/fake_emerald.gbapal.lz");
 
 const u32 gItemIcon_AbilityShield[] = INCBIN_U32("graphics/items/icons/ability_shield.4bpp.lz");
 const u16 gItemIconPalette_AbilityShield[] = INCBIN_U16("graphics/items/icon_palettes/ability_shield.gbapal");

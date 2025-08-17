@@ -1,0 +1,162 @@
+raw `
+RustboroCaves1_MapScripts::
+    map_script MAP_SCRIPT_ON_FRAME_TABLE, RustboroCaves1_OnFrame
+	.byte 0
+
+RustboroCaves1_OnFrame:
+	map_script_2 VAR_EVER_GRANDE_INTRO_STATE, 19, RustboroCaves_EventScript_StepOffTruck
+	.2byte 0
+
+RustboroCaves_EventScript_StepOffTruck::
+    lockall
+	playse SE_LEDGE
+	applymovement OBJ_EVENT_ID_PLAYER, RustboroCaves1_Movement_PlayerStepOffTruck
+	waitmovement 0
+    setvar VAR_EVER_GRANDE_INTRO_STATE, 20
+    releaseall
+    end
+
+RustboroCaves1_Movement_PlayerStepOffTruck:
+	jump_right
+	delay_16
+	step_end
+`
+
+script RustboroCaves1_EventScript_Driver {
+    trainerbattle_single(trainer=TRAINER_GRUNT_AQUA_HIDEOUT_1, 
+                         intro_text=Unknown_Tunnel_TruckDriverIntroText, 
+                         lose_text=Unknown_Tunnel_TruckDriverLoseText, 
+                         event_script=RustboroCaves1_EventScript_DefeatedDriver)
+    
+}
+
+script RustboroCaves1_EventScript_DefeatedDriver {
+    msgbox(Unknown_Tunnel_TruckDriverAfterDefeat, MSGBOX_AUTOCLOSE)
+    playse(SE_BANG)
+    applymovement(localId=2, movements=RustboroCaves1_Mvmt_DriverScram)
+    waitmovement(2)
+    removeobject(localId=2)
+}
+
+script RustboroCaves1_EventScript_Goon1 {
+    trainerbattle_single(trainer=TRAINER_GRUNT_AQUA_HIDEOUT_2,
+                         intro_text=Unknown_Tunnel_Goon1IntroText, 
+                         lose_text=Unknown_Tunnel_Goon1LoseText, 
+                         event_script=RustboroCaves1_EventScript_DefeatedGoon1)
+}
+
+script RustboroCaves1_EventScript_DefeatedGoon1 {
+    msgbox(Unknown_Tunnel_Goon1AfterDefeat, MSGBOX_AUTOCLOSE)
+    playse(SE_BANG)
+    applymovement(localId=3, movements=RustboroCaves1_Mvmt_Goon1Scram)
+    waitmovement(3)
+    removeobject(3)
+}
+
+script UnknownTunnel_ItemBallPotion1 {
+    lockall
+    removeobject(5)
+    giveitem(ITEM_POTION, 1)
+    releaseall
+}
+
+script UnknownTunnel_ItemBallGoldenRepel {
+    lockall
+    giveitem(ITEM_GOLDEN_REPEL, 1)
+    removeobject(8)
+    releaseall
+}
+
+script UnknownTunnel_ItemBallElixir {
+    lockall
+    removeobject(1)
+    giveitem(ITEM_ELIXIR, 1)
+    releaseall
+}
+
+script UnknownTunnel_ItemBallAntidote {
+    lockall
+    removeobject(6)
+    giveitem(ITEM_ANTIDOTE, 1)
+    releaseall
+}
+
+script UnknownTunnel_ExitSign_Read{
+    lockall
+    msgbox(Unknown_Tunnel_Sign1Text, MSGBOX_DEFAULT)
+    releaseall
+}
+
+script UnknownTunnel_Sign2Read{
+    lockall
+    msgbox(Unknown_Tunnel_Sign2Text, MSGBOX_DEFAULT)
+    releaseall
+}
+
+script UnknownTunnel_InspectTruck{
+    lockall
+    msgbox(Unknown_Tunnel_TextInspectTruck, MSGBOX_DEFAULT)
+    releaseall
+}
+
+movement RustboroCaves1_Mvmt_DriverScram {
+    walk_faster_left * 3
+    walk_faster_up * 10
+    step_end
+}
+
+movement RustboroCaves1_Mvmt_Goon1Scram {
+    walk_faster_right * 4
+    walk_faster_up * 2
+    step_end
+}
+
+text Unknown_Tunnel_TextInspectTruck {
+    format("It's a strange, worn-down vehicle.")
+}
+
+text Unknown_Tunnel_TruckDriverIntroText {
+    format("Argh, I hate my job!\p" 
+    "There I was, a happy drill operator in FIERY PATH..." 
+    "Now I have to drive this beat-up truck halfway across Hoenn!\p"
+    "… … … … … …\p"
+    "Hey, wait a minute! You're supposed to be in the truck!")
+}
+
+text Unknown_Tunnel_TruckDriverLoseText {
+    format("… You weren't supposed to get past me!")
+}
+
+text Unknown_Tunnel_TruckDriverAfterDefeat {
+    format("Blast it all...\n" 
+    "No one told me you'd have a POKeMON with you!\p" 
+    "They said it would be a quick job...\n"  
+    "I was supposed to drop you off in PETALBURG CITY, then come back like nothing happened."
+    "The branch leader will be furious with me...\p"
+    "Argh, I don't care anymore. I'm scramming!"
+    )
+}
+
+text Unknown_Tunnel_Goon1IntroText {
+    format("Hold it right there!\p" 
+    "You must be the special passenger we're transporting. Sorry, but we don't allow rest stops!")
+}
+
+text Unknown_Tunnel_Goon1LoseText {
+    format("What…?")
+}
+
+text Unknown_Tunnel_Goon1AfterDefeat {
+    format("You defeated the driver too?\n" 
+    "This is bad... I gotta tell the BOSS!")
+}
+
+text Unknown_Tunnel_Sign1Text {
+    format("TUNNEL TO RUSTBORO CITY.\p"
+    "Unauthorized access prohibited!")
+}
+
+text Unknown_Tunnel_Sign2Text {
+    format("EMPLOYEE NOTICE.\p"
+    "Proper equipment must be worn at all times!")
+}

@@ -474,7 +474,7 @@ static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] =
 
 static const struct MenuAction sMenuActions_Gender[] = {
     {COMPOUND_STRING("BOY"), {NULL}},
-    {COMPOUND_STRING("GIRL"), {NULL}}
+    {COMPOUND_STRING("GIRL"), {NULL}},
 };
 
 static const u8 *const sMalePresetNames[] = {
@@ -501,10 +501,10 @@ static const u8 *const sMalePresetNames[] = {
 };
 
 static const u8 *const sFemalePresetNames[] = {
-    COMPOUND_STRING("KIMMY"),
+    COMPOUND_STRING("MAY"),
     COMPOUND_STRING("TIARA"),
     COMPOUND_STRING("BELLA"),
-    COMPOUND_STRING("JAYLA"),
+    COMPOUND_STRING("MAIKE"),
     COMPOUND_STRING("ALLIE"),
     COMPOUND_STRING("LIANNA"),
     COMPOUND_STRING("SARA"),
@@ -1310,7 +1310,7 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     gTasks[taskId].tPlayerSpriteId = SPRITE_NONE;
     gTasks[taskId].data[3] = 0xFF;
     gTasks[taskId].tTimer = 0xD8;
-    PlayBGM(MUS_ROUTE122);
+    PlayBGM(MUS_VERDANTURF);
     ShowBg(0);
     ShowBg(1);
 }
@@ -1357,7 +1357,7 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
             NewGameBirchSpeech_ClearWindow(0);
             StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
             AddTextPrinterForMessage(TRUE);
-            gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_MainSpeech;//Task_NewGameBirchSpeech_ThisIsAPokemon;
         }
     }
 }

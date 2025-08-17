@@ -1,4 +1,5 @@
 InsideOfTruck_MapScripts::
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, InsideOfTruck_OnWarp
 	map_script MAP_SCRIPT_ON_LOAD, InsideOfTruck_OnLoad
 	map_script MAP_SCRIPT_ON_RESUME, InsideOfTruck_OnResume
 	.byte 0
@@ -7,18 +8,24 @@ InsideOfTruck_OnLoad:
 	setmetatile 4, 1, METATILE_InsideOfTruck_ExitLight_Top, FALSE
 	setmetatile 4, 2, METATILE_InsideOfTruck_ExitLight_Mid, FALSE
 	setmetatile 4, 3, METATILE_InsideOfTruck_ExitLight_Bottom, FALSE
+	setdynamicwarp MAP_RUSTBORO_CAVES1, 8, 4
 	end
+
+InsideOfTruck_OnWarp:
+	map_script_2 VAR_EVER_GRANDE_INTRO_STATE, 19, InsideOfTruck_DoTruckSequence
+	.2byte 0
 
 InsideOfTruck_OnResume:
 	setstepcallback STEP_CB_TRUCK
 	end
 
+InsideOfTruck_DoTruckSequence::
+	special ExecuteTruckSequence
+	waitstate
+	end
+
 InsideOfTruck_EventScript_SetIntroFlags::
-	lockall
-	setflag FLAG_HIDE_MAP_NAME_POPUP
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, InsideOfTruck_EventScript_SetIntroFlagsMale
-	goto_if_eq VAR_RESULT, FEMALE, InsideOfTruck_EventScript_SetIntroFlagsFemale
+	setvar VAR_EVER_GRANDE_INTRO_STATE, 19
 	end
 
 InsideOfTruck_EventScript_SetIntroFlagsMale::
@@ -43,7 +50,7 @@ InsideOfTruck_EventScript_SetIntroFlagsFemale::
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 1
-	setdynamicwarp MAP_LITTLEROOT_TOWN, 12, 10
+	setdynamicwarp MAP_RUSTBORO_CAVES1, 12, 18
 	releaseall
 	end
 
@@ -52,7 +59,6 @@ InsideOfTruck_EventScript_MovingBox::
 	end
 
 InsideOfTruck_Text_BoxPrintedWithMonLogo:
-	.string "The box is printed with a POKéMON logo.\p"
-	.string "It's a POKéMON brand moving and\n"
-	.string "delivery service.$"
+	.string "The crate is stamped with a logo...\p"
+	.string "MAUVILLE MINING.$"
 

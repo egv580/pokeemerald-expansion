@@ -254,9 +254,9 @@ static u8 sActiveList[32];
 extern u8 *gFieldEffectScriptPointers[];
 extern const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[];
 
-static const u32 sNewGameBirch_Gfx[] = INCBIN_U32("graphics/birch_speech/birch.4bpp");
+static const u32 sNewGameBirch_Gfx[] = INCBIN_U32("graphics/birch_speech/gentleman.4bpp");
 static const u32 sUnusedBirchBeauty[] = INCBIN_U32("graphics/birch_speech/unused_beauty.4bpp");
-static const u16 sNewGameBirch_Pal[16] = INCBIN_U16("graphics/birch_speech/birch.gbapal");
+static const u16 sNewGameBirch_Pal[16] = INCBIN_U16("graphics/birch_speech/gentleman.gbapal");
 
 static const u32 sPokeballGlow_Gfx[] = INCBIN_U32("graphics/field_effects/pics/pokeball_glow.4bpp");
 static const u16 sPokeballGlow_Pal[16] = INCBIN_U16("graphics/field_effects/palettes/pokeball_glow.gbapal");
@@ -2822,6 +2822,28 @@ bool8 FldEff_FieldMoveShowMonInit(void)
     return FALSE;
 }
 
+bool8 FldEff_FieldMoveShowBeldumInit(void)
+{
+    bool32 noDucking = SPECIES_BELDUM & SHOW_MON_CRY_NO_DUCKING;
+    gFieldEffectArguments[0] |= noDucking;
+    FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_BELDUM);
+    FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_BELDUM_INIT);
+    return FALSE;
+}
+
+bool8 FldEff_FieldMoveShowBeldum(void)
+{
+    u8 taskId;
+    if (IsMapTypeOutdoors(GetCurrentMapType()) == TRUE)
+        taskId = CreateTask(Task_FieldMoveShowMonOutdoors, 0xff);
+    else
+        taskId = CreateTask(Task_FieldMoveShowMonIndoors, 0xff);
+
+    gTasks[taskId].tMonSpriteId = InitFieldMoveMonSprite(SPECIES_BELDUM, FALSE, NATURE_HARDY);
+    return FALSE;
+}
+
+
 static void (*const sFieldMoveShowMonOutdoorsEffectFuncs[])(struct Task *) = {
     FieldMoveShowMonOutdoorsEffect_Init,
     FieldMoveShowMonOutdoorsEffect_LoadGfx,
@@ -3210,6 +3232,15 @@ static void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *sprite)
 #define tMonId data[15]
 
 u8 FldEff_UseSurf(void)
+{
+    u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
+    gTasks[taskId].tMonId = gFieldEffectArguments[0];
+    Overworld_ClearSavedMusic();
+    Overworld_ChangeMusicTo(MUS_SURF);
+    return FALSE;
+}
+
+u8 FldEff_SurfWithBalloon(void)
 {
     u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
@@ -4232,4 +4263,14 @@ static void UseVsSeeker_CleanUpFieldEffect(struct Task *task)
     gPlayerAvatar.preventStep = FALSE;
     FieldEffectActiveListRemove(FLDEFF_USE_VS_SEEKER);
     DestroyTask(FindTaskIdByFunc(Task_FldEffUseVsSeeker));
+}
+
+u8 CreateShinyMonSprite_PicBox(u16 species, s16 x, s16 y, u8 subpriority)
+{
+    s32 spriteId = CreateMonPicSprite(species, TRUE, 0x8000, TRUE, x, y, 0, species);
+    PreservePaletteInWeather(IndexOfSpritePaletteTag(species) + 0x10);
+    if (spriteId == 0xFFFF)
+        return MAX_SPRITES;
+    else
+        return spriteId;
 }

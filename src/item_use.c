@@ -73,6 +73,8 @@ static void Task_ShowTMHMContainedMessage(u8);
 static void UseTMHMYesNo(u8);
 static void UseTMHM(u8);
 static void Task_StartUseRepel(u8);
+static void Task_StartUseGoldenRepel(u8 taskId);
+static void Task_UseGoldenRepel(u8);
 static void Task_StartUseLure(u8 taskId);
 static void Task_UseRepel(u8);
 static void Task_UseLure(u8 taskId);
@@ -1000,6 +1002,21 @@ void HandleUseExpiredRepel(struct ScriptContext *ctx)
 #endif
 }
 
+static void Task_UseGoldenRepel(u8 taskId)
+{
+    if (!IsSEPlaying())
+    {
+        VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(gSpecialVar_ItemId));
+    #if VAR_LAST_REPEL_LURE_USED != 0
+        VarSet(VAR_LAST_REPEL_LURE_USED, gSpecialVar_ItemId);
+    #endif
+        RemoveUsedItem();
+        //RemoveBagItem(ITEM_GOLDEN_REPEL, 1);
+        //RemoveBagItem(gSpecialVar_ItemId, 1);
+        DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);   
+    }
+}
+
 void ItemUseOutOfBattle_Lure(u8 taskId)
 {
     if (LURE_STEP_COUNT == 0)
@@ -1009,6 +1026,37 @@ void ItemUseOutOfBattle_Lure(u8 taskId)
     else
         DisplayItemMessageInBattlePyramid(taskId, gText_LureEffectsLingered, Task_CloseBattlePyramidBagMessage);
 }
+
+void ItemUseOutOfBattle_FloatyBalloon(u8 taskId)
+{
+    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+    //if (IsPlayerFacingSurfableFishableWater() == TRUE)
+    //    gTasks[taskId].func = Task_StartUseGoldenRepel;
+    //else
+    //    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+}
+
+void ItemUseOutOfBattle_GoldenRepel(u8 taskId)
+{
+    if (InMeteorFalls())
+        gTasks[taskId].func = Task_StartUseGoldenRepel;
+    else
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+}
+
+static void Task_StartUseGoldenRepel(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    VarSet(VAR_GOLDEN_REPEL_STATE, 1);  
+
+    if (++data[8] > 7)
+    {
+        data[8] = 0;
+        PlaySE(SE_REPEL);
+        gTasks[taskId].func = Task_UseGoldenRepel;
+    }
+}
+
 
 static void Task_StartUseLure(u8 taskId)
 {

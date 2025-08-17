@@ -972,8 +972,12 @@ gText_MomExplainHPGetPotions::
 	.string "Take care!$"
 
 gText_RegisteredTrainerinPokeNav::
-	.string "Registered {STR_VAR_1} {STR_VAR_2}\n"
-	.string "in the POKéNAV.$"
+	.string "Registered {STR_VAR_1} {STR_VAR_2}'s\n"
+	.string "contact in the telegraph book.$"
+
+gText_RegisteredFatherinPokeNav::
+	.string "Registered FATHER's contact\n"
+	.string "in the telegraph book.$"
 
 gText_ComeBackWithSecretPower::
 	.string "Do you know the TM SECRET POWER?\p"
@@ -1157,3 +1161,23 @@ EventScript_VsSeekerChargingDone::
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
 	.include "data/scripts/dexnav.inc"
+	.include "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.inc"
+	.include "data/maps/EverGrandeCity_Palace_PlayerRoom/scripts.inc"
+	.include "data/maps/EverGrandeCity_Palace_Hallway/scripts.inc"
+	.include "data/maps/Unknown_Tunnel2/scripts.inc"
+	.include "data/maps/Unknown_Tunnel_3/scripts.inc"
+	.include "data/maps/Meteor_Falls_Secret_Tunnels/scripts.inc"
+	.include "data/maps/MeteorFalls_New_Areas/scripts.inc"
+	.include "data/maps/MeteorFalls_BeldumCaves_2/scripts.inc"
+	.include "data/maps/UltraDesert/scripts.inc"
+	.include "data/maps/EverGrandeCity_Palace_JirachiShrine/scripts.inc"
+	.include "data/maps/UltraDeepSea/scripts.inc"
+	.include "data/maps/RustboroPort/scripts.inc"
+	.include "data/maps/RustboroCity_LuxuryMart/scripts.inc"
+	.include "data/maps/RustboroCity_NewGym/scripts.inc"
+
+	.include "data/maps/RustboroCaves1/scripts.inc"
+
+	.include "data/maps/UltraDeepSea_Entrance/scripts.inc"
+
+	.include "data/maps/UnknownTunnelBossRoom/scripts.inc"

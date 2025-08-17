@@ -1,0 +1,32 @@
+raw `
+Unknown_Tunnel2_MapScripts::
+	.byte 0
+`
+
+script Unknown_Tunnel_Room2_Goon1_Script {
+trainerbattle_single(trainer=TRAINER_GRUNT_AQUA_HIDEOUT_3, 
+                         intro_text=Unknown_Tunnel_Room2_Goon1_Intro_Text, 
+                         lose_text=Unknown_Tunnel_Room2_Goon1_Lose_Text
+                         event_script=Unknown_Tunnel_Room2_Goon1_After_Defeat
+                        )
+msgbox(Unknown_Tunnel_Room2_Goon1_Second_Conversation, MSGBOX_NPC)
+}
+
+script Unknown_Tunnel_Room2_Goon1_After_Defeat {
+    msgbox(Unknown_Tunnel_Room2_Goon1_Outro, MSGBOX_AUTOCLOSE)
+}
+text Unknown_Tunnel_Room2_Goon1_Intro_Text {
+    format("Imagine trying to drive a truck through this place.")
+}
+
+text Unknown_Tunnel_Room2_Goon1_Lose_Text {
+    format("Yeah, that's what it feels like.")
+}
+
+text Unknown_Tunnel_Room2_Goon1_Outro {
+    format("Imagine being the guy who has to guide the driver through the turns...")
+}
+
+text Unknown_Tunnel_Room2_Goon1_Second_Conversation {
+    format("One of the other guys went running for the BRANCH MANAGER just now. Is it about you?")
+}

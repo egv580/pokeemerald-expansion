@@ -20,12 +20,14 @@
 #include "constants/songs.h"
 
 static void Task_DoFieldMove_Init(u8 taskId);
+static void Task_DoBeldumRockSmash_Init(u8 taskID);
 static void Task_DoFieldMove_ShowMonAfterPose(u8 taskId);
 static void Task_DoFieldMove_WaitForMon(u8 taskId);
 static void Task_DoFieldMove_RunFunc(u8 taskId);
 
 static void FieldCallback_RockSmash(void);
 static void FieldMove_RockSmash(void);
+static void FieldMove_Beldum_RockSmash(void);
 
 bool8 CheckObjectGraphicsInFrontOfPlayer(u16 graphicsId)
 {
@@ -50,6 +52,13 @@ u8 CreateFieldMoveTask(void)
     GetXYCoordsOneStepInFrontOfPlayer(&gPlayerFacingPosition.x, &gPlayerFacingPosition.y);
     return CreateTask(Task_DoFieldMove_Init, 8);
 }
+
+u8 CreateBeldumFieldMoveTask(void)
+{
+    GetXYCoordsOneStepInFrontOfPlayer(&gPlayerFacingPosition.x, &gPlayerFacingPosition.y);
+    return CreateTask(Task_DoBeldumRockSmash_Init, 8);
+}
+
 
 static void Task_DoFieldMove_Init(u8 taskId)
 {
@@ -76,6 +85,22 @@ static void Task_DoFieldMove_Init(u8 taskId)
             ObjectEventSetHeldMovement(&gObjectEvents[objEventId], MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
             gTasks[taskId].func = Task_DoFieldMove_ShowMonAfterPose;
         }
+    }
+}
+
+static void Task_DoBeldumRockSmash_Init(u8 taskId)
+{
+    u8 objEventId;
+
+    LockPlayerFieldControls();
+    gPlayerAvatar.preventStep = TRUE;
+    objEventId = gPlayerAvatar.objectEventId;
+    if (!ObjectEventIsMovementOverridden(&gObjectEvents[objEventId])
+     || ObjectEventClearHeldMovementIfFinished(&gObjectEvents[objEventId]))
+    {
+        FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_BELDUM_INIT);
+        gTasks[taskId].func = Task_DoFieldMove_WaitForMon;
+
     }
 }
 
@@ -159,10 +184,26 @@ bool8 FldEff_UseRockSmash(void)
     return FALSE;
 }
 
+bool8 FldEff_BeldumUseRockSmash(void)
+{
+    u8 taskId = CreateBeldumFieldMoveTask();
+    gTasks[taskId].data[8] = (u32)FieldMove_Beldum_RockSmash >> 16;
+    gTasks[taskId].data[9] = (u32)FieldMove_Beldum_RockSmash;
+    IncrementGameStat(GAME_STAT_USED_ROCK_SMASH);
+    return FALSE;
+}
+
 // The actual rock smashing is handled by EventScript_SmashRock, so this function does very little
 static void FieldMove_RockSmash(void)
 {
     PlaySE(SE_M_ROCK_THROW);
     FieldEffectActiveListRemove(FLDEFF_USE_ROCK_SMASH);
+    ScriptContext_Enable();
+}
+
+static void FieldMove_Beldum_RockSmash(void)
+{
+    PlaySE(SE_M_ROCK_THROW);
+    FieldEffectActiveListRemove(FLDEFF_BELDUM_USE_ROCK_SMASH);
     ScriptContext_Enable();
 }

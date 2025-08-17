@@ -544,6 +544,7 @@ extern const u32 gItemIcon_Repel[];
 extern const u16 gItemIconPalette_Repel[];
 extern const u16 gItemIconPalette_SuperRepel[];
 extern const u16 gItemIconPalette_MaxRepel[];
+extern const u16 gItemIconPalette_GoldenRepel[];
 extern const u32 gItemIcon_Lure[];
 extern const u16 gItemIconPalette_Lure[];
 extern const u16 gItemIconPalette_SuperLure[];
@@ -1630,6 +1631,8 @@ extern const u16 gItemIconPalette_Tea[];
 extern const u32 gItemIcon_Gem[];
 extern const u16 gItemIconPalette_Ruby[];
 extern const u16 gItemIconPalette_Sapphire[];
+extern const u16 gItemIconPalette_Emerald[];
+extern const u16 gItemIconPalette_FakeEmerald[];
 
 // GEN IX ITEMS
 extern const u32 gItemIcon_AbilityShield[];

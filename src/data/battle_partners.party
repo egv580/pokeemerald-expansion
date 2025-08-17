@@ -41,3 +41,18 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Protect
 - Solar Beam
 - Dragon Claw
+
+
+=== PARTNER_DEVON ===
+Name:
+Class: Pkmn Trainer 1
+Pic: Steven
+Gender: Male
+Music: Male
+
+Beldum
+Brave Nature
+Level: 5
+IVs: 0 HP / 0 Atk / 5 Def / 0 SpA / 0 SpD / 0 Spe
+EVs: 0 Atk / 5 Def / 0 SpA
+- Take Down

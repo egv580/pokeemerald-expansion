@@ -2,10 +2,16 @@ Std_RegisteredInMatchCall::
 	buffertrainerclassname STR_VAR_1, VAR_0x8000
 	buffertrainername STR_VAR_2, VAR_0x8000
 	closemessage
+	msgbox gText_RegisteredFatherinPokeNav, MSGBOX_DEFAULT
+	closemessage
 	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox gText_RegisteredTrainerinPokeNav, MSGBOX_DEFAULT
-	waitfanfare
+	return
+
+Std_RegisteredFatherInMatchCall::
+	buffertrainerclassname STR_VAR_1, VAR_0x8000
+	buffertrainername STR_VAR_2, VAR_0x8000
+	closemessage
+	msgbox gText_RegisteredFatherinPokeNav, MSGBOX_DEFAULT
 	closemessage
 	delay 30
 	return

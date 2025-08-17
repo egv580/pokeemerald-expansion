@@ -954,6 +954,14 @@
 	.byte \y
 	.endm
 
+	@ Same as showmonpic, but for shinies.
+	.macro showshinymonpic species:req, x:req, y:req
+	.byte SCR_OP_SHOWSHINYMONPIC
+	.2byte \species
+	.byte \x
+	.byte \y
+	.endm
+
 	@ Hides the box displayed by showmonpic.
 	.macro hidemonpic
 	.byte SCR_OP_HIDEMONPIC

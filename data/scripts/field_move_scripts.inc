@@ -223,6 +223,78 @@ Text_CantSmash:
 	.string "It's a rugged rock, but a POKéMON\n"
 	.string "may be able to smash it.$"
 
+
+@ Interact with Smashable Rock 1 in Meteor Falls
+EventScript_RockSmash_Beldum1::
+	lockall
+	goto_if_eq VAR_METEOR_FALLS_STATE, 1, EventScript_CantSmashRockBeldum
+	goto_if_eq VAR_METEOR_FALLS_STATE, 2, EventScript_CantSmashRockBeldum
+	goto_if_eq VAR_METEOR_FALLS_STATE, 3, EventScript_CantSmashRockBeldum
+	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkInPlaceRight
+	bufferspeciesname STR_VAR_1, SPECIES_BELDUM
+	msgbox Text_BeldumWantToSmash, MSGBOX_NPC
+	playmoncry SPECIES_BELDUM, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox Text_BeldumUsedTakeDown, MSGBOX_DEFAULT
+	closemessage
+	setfieldeffectargument 3, TRUE
+	dofieldeffect FLDEFF_BELDUM_USE_ROCK_SMASH
+	waitstate
+EventScript_SmashRockBeldum1:: @ fallthrough
+	applymovement VAR_LAST_TALKED, Movement_SmashRock
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_HIDE_METEORFALLS_ROCK1
+	goto EventScript_EndSmash
+	waitstate
+	releaseall
+	end
+
+@ Interact with Smashable Rock 2 in Meteor Falls
+EventScript_RockSmash_Beldum2::
+	lockall
+	goto_if_eq VAR_METEOR_FALLS_STATE, 1, EventScript_CantSmashRockBeldum
+	goto_if_eq VAR_METEOR_FALLS_STATE, 2, EventScript_CantSmashRockBeldum
+	goto_if_eq VAR_METEOR_FALLS_STATE, 3, EventScript_CantSmashRockBeldum
+	applymovement OBJ_EVENT_ID_NPC_FOLLOWER, Common_Movement_WalkInPlaceRight
+	bufferspeciesname STR_VAR_1, SPECIES_BELDUM
+	msgbox Text_BeldumWantToSmash, MSGBOX_NPC
+	playmoncry SPECIES_BELDUM, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox Text_BeldumUsedTakeDown, MSGBOX_DEFAULT
+	closemessage
+	setfieldeffectargument 3, TRUE
+	dofieldeffect FLDEFF_BELDUM_USE_ROCK_SMASH
+	waitstate
+EventScript_SmashRockBeldum2:: @ fallthrough
+	applymovement VAR_LAST_TALKED, Movement_SmashRock
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_HIDE_METEORFALLS_ROCK2
+	goto EventScript_EndSmash
+	waitstate
+	releaseall
+	end
+
+EventScript_CantSmashRockBeldum::
+	msgbox Text_CantSmashBeldum, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_CantSmashBeldum:
+	.string "It's a rugged rock. One would have to\n"
+	.string "be as strong as steel to smash it.$"
+
+Text_BeldumWantToSmash:
+	.string "DEVON: These rocks...\p"
+	.string "I bet with a good Take Down, we might\n" 
+	.string "be able to break one.\p"
+	.string "Can you try it, Beldum?$"
+
+Text_BeldumUsedTakeDown:
+	.string "{STR_VAR_1} smashed the rock\n"
+	.string "head-on!$"
+
 EventScript_StrengthBoulder::
 	lockall
 	goto_if_unset FLAG_BADGE04_GET, EventScript_CantStrength

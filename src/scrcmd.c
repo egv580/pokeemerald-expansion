@@ -14,6 +14,7 @@
 #include "event_data.h"
 #include "field_door.h"
 #include "field_effect.h"
+#include "field_special_scene.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -1974,6 +1975,24 @@ bool8 ScrCmd_drawboxtext(struct ScriptContext *ctx)
         ScriptContext_Stop();
         return TRUE;
     }*/
+    return FALSE;
+}
+
+bool8 ScrCmd_dotrucksequence()
+{
+    ExecuteTruckSequence();
+    return FALSE;
+}
+
+bool8 ScrCmd_showshinymonpic(struct ScriptContext *ctx)
+{
+    u16 species = VarGet(ScriptReadHalfword(ctx));
+    u8 x = ScriptReadByte(ctx);
+    u8 y = ScriptReadByte(ctx);
+
+    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
+
+    ScriptMenu_ShowShinyPokemonPic(species, x, y);
     return FALSE;
 }
 

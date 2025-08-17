@@ -103,3 +103,36 @@
             },
         },
     },
+#line 46
+    [DIFFICULTY_NORMAL][PARTNER_DEVON] =
+    {
+#line 48
+        .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
+#line 49
+        .trainerPic = TRAINER_BACK_PIC_STEVEN,
+        .encounterMusic_gender =
+#line 51
+            TRAINER_ENCOUNTER_MUSIC_MALE,
+        .partySize = 1,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 53
+            .species = SPECIES_BELDUM,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 57
+            .ev = TRAINER_PARTY_EVS(0, 0, 5, 0, 0, 0),
+#line 56
+            .iv = TRAINER_PARTY_IVS(0, 0, 5, 0, 0, 0),
+#line 55
+            .lvl = 5,
+#line 54
+            .nature = NATURE_BRAVE,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            .moves = {
+#line 58
+                MOVE_TAKE_DOWN,
+            },
+            },
+        },
+    },

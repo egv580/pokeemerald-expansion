@@ -2191,6 +2191,24 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_MaxRepel,
     },
 
+    [ITEM_GOLDEN_REPEL] =
+    {
+        .name = _("Golden Repel"),
+        .price = 0,
+        .holdEffectParam = 250,
+        .description = COMPOUND_STRING(
+            "It looks just like a\n"
+            "regular REPEL, but\n"
+            "it's painted gold."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_GoldenRepel,
+        .iconPic = gItemIcon_Repel,
+        .iconPalette = gItemIconPalette_GoldenRepel,
+    },
+
+
     [ITEM_LURE] =
     {
         .name = _("Lure"),
@@ -12445,6 +12463,22 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_WailmerPail,
     },
 
+    [ITEM_FLOATY_BALLOON] =
+    {
+        .name = _("Floaty Balloon"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A large balloon\n"
+            "for riding across\n"
+            "water."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_FloatyBalloon,
+        .iconPic = gItemIcon_WailmerPail,
+        .iconPalette = gItemIconPalette_WailmerPail,
+    },
+
     [ITEM_POKE_RADAR] =
     {
         .name = _("Poké Radar"),
@@ -12924,22 +12958,6 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_CardKey,
     },
 
-    [ITEM_LIFT_KEY] =
-    {
-        .name = _("Lift Key"),
-        .price = 0,
-        .description = COMPOUND_STRING(
-            "An elevator key\n"
-            "used in Team\n"
-            "Rocket's Hideout."),
-        .importance = 1,
-        .pocket = POCKET_KEY_ITEMS,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_LiftKey,
-        .iconPalette = gItemIconPalette_Key,
-    },
-
     [ITEM_SILPH_SCOPE] =
     {
         .name = _("Silph Scope"),
@@ -13038,6 +13056,41 @@ const struct Item gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_Gem,
         .iconPalette = gItemIconPalette_Sapphire,
+    },
+
+    [ITEM_FAKE_EMERALD] =
+    {
+        .name = _("Fake Emerald"),
+        .pluralName = _("Fake Emeralds"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A shard of green\n"
+            "fluorite belonging\n"
+            "to DEVON."
+            ),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Gem,
+        .iconPalette = gItemIconPalette_FakeEmerald,
+    },
+
+    [ITEM_EMERALD] =
+    {
+        .name = _("Emerald"),
+        .pluralName = _("Emeralds"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A beautiful green\n"
+            "gem that symbolizes\n"
+            "friendship."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Gem,
+        .iconPalette = gItemIconPalette_Emerald,
     },
 
     [ITEM_ABILITY_SHIELD] =
