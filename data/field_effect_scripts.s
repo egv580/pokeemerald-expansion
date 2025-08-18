@@ -81,6 +81,11 @@ gFieldEffectScriptPointers::
 	.4byte gFieldEffectScript_TracksSpot                @ FLDEFF_TRACKS_SPOT
 	.4byte gFieldEffectScript_CaveDust                  @ FLDEFF_CAVE_DUST
 	.4byte gFieldEffectScript_Defog                     @ FLDEFF_DEFOG
+	.4byte gFieldEffectScript_BeldumUseRockSmash        @ FLDEFF_BELDUM_USE_ROCK_SMASH
+	.4byte gFieldEffectScript_FieldMoveShowBeldum       @ FLDEFF_FIELD_MOVE_SHOW_BELDUM
+	.4byte gFieldEffectScript_FieldMoveShowBeldumInit   @ FLDEFF_FIELD_MOVE_SHOW_BELDUM_INIT
+	.4byte gFieldEffectScript_SurfWithBalloon           @ FLDEFF_SURF_WITH_BALLOON
+	.4byte gFieldEffectScript_BalloonWaterfall          @ FLDEFF_BALLOON_WATERFALL
 
 gFieldEffectScript_ExclamationMarkIcon1::
 	field_eff_callnative FldEff_ExclamationMarkIcon
@@ -259,6 +264,10 @@ gFieldEffectScript_UseWaterfall::
 	field_eff_callnative FldEff_UseWaterfall
 	field_eff_end
 
+gFieldEffectScript_BalloonWaterfall::
+	field_eff_callnative FldEff_UseBalloonWaterfall
+	field_eff_end
+
 gFieldEffectScript_UseDive::
 	field_eff_callnative FldEff_UseDive
 	field_eff_end
@@ -384,3 +393,19 @@ gFieldEffectScript_CaveDust::
 gFieldEffectScript_Defog::
     field_eff_callnative FldEff_Defog
     field_eff_end
+
+gFieldEffectScript_BeldumUseRockSmash::
+	field_eff_callnative FldEff_BeldumUseRockSmash
+	field_eff_end
+
+gFieldEffectScript_FieldMoveShowBeldum::
+	field_eff_callnative FldEff_FieldMoveShowBeldum
+	field_eff_end
+
+gFieldEffectScript_FieldMoveShowBeldumInit::
+	field_eff_callnative FldEff_FieldMoveShowBeldumInit
+	field_eff_end
+
+gFieldEffectScript_SurfWithBalloon::
+	field_eff_callnative FldEff_SurfWithBalloon
+	field_eff_end

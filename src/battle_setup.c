@@ -427,9 +427,21 @@ static void DoBattlePyramidTrainerHillBattle(void)
 }
 
 // Initiates battle where Wally catches Ralts
+// Initiates battle where Wally catches Ralts
+// Use CreateMon instead of CreateMaleMon, which is only for Wally's Ralts
 void StartWallyTutorialBattle(void)
 {
-    CreateMaleMon(&gEnemyParty[0], SPECIES_RALTS, 5);
+    u16 monData;
+    u32 otId;
+    otId = Random32();
+    CreateMon(&gEnemyParty[0], SPECIES_SOLROCK, 35, USE_RANDOM_IVS, TRUE, NATURE_HARDY, OT_ID_PRESET, otId);
+    monData = TRUE;
+    monData = MOVE_BULLDOZE;
+    SetMonData(&gEnemyParty[0], MON_DATA_MOVE1, &monData);
+    monData = MOVE_NONE;
+    SetMonData(&gEnemyParty[0], MON_DATA_MOVE2, &monData);
+    SetMonData(&gEnemyParty[0], MON_DATA_MOVE3, &monData);
+    SetMonData(&gEnemyParty[0], MON_DATA_MOVE4, &monData);
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
     gBattleTypeFlags = BATTLE_TYPE_WALLY_TUTORIAL;

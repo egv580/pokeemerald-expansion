@@ -3,267 +3,309 @@
 # 2 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 RustboroCity_CuttersHouse_MapScripts::
 # 3 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.byte 0
+	map_script MAP_SCRIPT_ON_LOAD, RustboroCity_CuttersHouse_OnLoad
 # 4 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE RustboroCity_CuttersHouse_OnWarp
 # 5 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-RustboroCity_CuttersHouse_EventScript_Cutter::
+	.byte 0
 # 6 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	lock
+
 # 7 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	faceplayer
+RustboroCity_CuttersHouse_OnLoad:
 # 8 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	goto_if_set FLAG_RECEIVED_HM_CUT, RustboroCity_CuttersHouse_EventScript_ExplainCut
+	destroyfollowernpc
 # 9 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	msgbox RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse, MSGBOX_DEFAULT
-# 10 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	giveitem ITEM_HM_CUT
-# 11 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	setflag FLAG_RECEIVED_HM_CUT
-# 12 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	msgbox RustboroCity_CuttersHouse_Text_ExplainCut, MSGBOX_DEFAULT
-# 13 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	release
-# 14 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	end
+# 10 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+
+# 11 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+RustboroCity_CuttersHouse_OnWarp:
+# 12 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	goto_if_eq VAR_TEMP_0, 0, RustboroCity_DevonsHouse_EventScript_FirstVisit
+# 13 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	end
+# 14 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+
 # 15 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 
 # 16 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-RustboroCity_CuttersHouse_EventScript_ExplainCut::
+RustboroCity_CuttersHouse_EventScript_Cutter::
 # 17 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	msgbox RustboroCity_CuttersHouse_Text_ExplainCut, MSGBOX_DEFAULT
+	lock
 # 18 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	release
+	faceplayer
 # 19 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	end
+	goto_if_set FLAG_RECEIVED_HM_CUT, RustboroCity_CuttersHouse_EventScript_ExplainCut
 # 20 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-
+	msgbox RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse, MSGBOX_DEFAULT
 # 21 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-RustboroCity_CuttersHouse_EventScript_Lass::
+	giveitem ITEM_HM_CUT
 # 22 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	msgbox RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees, MSGBOX_NPC
+	setflag FLAG_RECEIVED_HM_CUT
 # 23 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	end
+	msgbox RustboroCity_CuttersHouse_Text_ExplainCut, MSGBOX_DEFAULT
 # 24 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-
+	release
 # 25 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse:
+	end
 # 26 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "That determined expression…\n"
-# 27 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "That limber way you move…\l"
-# 28 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "And your well-trained POKéMON…\p"
-# 29 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "You're obviously a skilled TRAINER!\p"
-# 30 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "No, wait, don't say a word.\n"
-# 31 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "I can tell just by looking at you.\p"
-# 32 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "I'm sure that you can put this\n"
-# 33 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "HIDDEN MACHINE to good use.\p"
-# 34 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "No need to be modest or shy.\n"
-# 35 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "Go on, take it!$"
-# 36 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 
+# 27 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+RustboroCity_CuttersHouse_EventScript_ExplainCut::
+# 28 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	msgbox RustboroCity_CuttersHouse_Text_ExplainCut, MSGBOX_DEFAULT
+# 29 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	release
+# 30 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	end
+# 31 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+
+# 32 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+RustboroCity_CuttersHouse_EventScript_Lass::
+# 33 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	msgbox RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees, MSGBOX_NPC
+# 34 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	end
+# 35 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+
+# 36 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse:
 # 37 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-RustboroCity_CuttersHouse_Text_ExplainCut:
+	.string "That determined expression…\n"
 # 38 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "That HIDDEN MACHINE, or HM for\n"
+	.string "That limber way you move…\l"
 # 39 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "short, is CUT.\p"
+	.string "And your well-trained POKéMON…\p"
 # 40 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "An HM move is one that can be used\n"
+	.string "You're obviously a skilled TRAINER!\p"
 # 41 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "by POKéMON outside of battle.\p"
+	.string "No, wait, don't say a word.\n"
 # 42 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "Any POKéMON that's learned CUT can\n"
+	.string "I can tell just by looking at you.\p"
 # 43 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "chop down thin trees if the TRAINER\l"
+	.string "I'm sure that you can put this\n"
 # 44 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "has earned the STONE BADGE.\p"
+	.string "HIDDEN MACHINE to good use.\p"
 # 45 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "And, unlike a TM, an HM can be used\n"
+	.string "No need to be modest or shy.\n"
 # 46 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "more than once.$"
+	.string "Go on, take it!$"
 # 47 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 
 # 48 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees:
+RustboroCity_CuttersHouse_Text_ExplainCut:
 # 49 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "When they were expanding the city of\n"
+	.string "That HIDDEN MACHINE, or HM for\n"
 # 50 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "RUSTBORO, my dad helped out.\p"
+	.string "short, is CUT.\p"
 # 51 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	.string "He made his POKéMON use CUT to clear\n"
+	.string "An HM move is one that can be used\n"
 # 52 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "by POKéMON outside of battle.\p"
+# 53 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "Any POKéMON that's learned CUT can\n"
+# 54 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "chop down thin trees if the TRAINER\l"
+# 55 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "has earned the STONE BADGE.\p"
+# 56 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "And, unlike a TM, an HM can be used\n"
+# 57 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "more than once.$"
+# 58 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+
+# 59 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees:
+# 60 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "When they were expanding the city of\n"
+# 61 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "RUSTBORO, my dad helped out.\p"
+# 62 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	.string "He made his POKéMON use CUT to clear\n"
+# 63 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "the land of trees.$"
 
-RustbotoCity_DevonsHouse_EventScript_Devon::
-# 57 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+RustboroCity_DevonsHouse_EventScript_Devon::
+# 68 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 58 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	faceplayer
-# 59 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
-	msgbox RustboroCity_DevonsHouse_Text_FirstArrival, MSGBOX_NPC
-# 60 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 69 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	releaseall
+	return
+
+
+RustboroCity_DevonsHouse_EventScript_FirstVisit::
+# 73 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	lockall
+# 74 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	applymovement LOCALID_RUSTBORO_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome
+# 75 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	waitmovement
+# 76 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	msgbox RustboroCity_DevonsHouse_Text_FirstArrival, MSGBOX_AUTOCLOSE
+# 77 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_Fridge::
-# 65 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 82 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 66 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 83 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_Fridge, MSGBOX_SIGN
-# 67 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 84 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_Sink::
-# 71 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 88 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 72 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 89 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_Sink, MSGBOX_SIGN
-# 73 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 90 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_Bed::
-# 77 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 94 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 78 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 95 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_Bed, MSGBOX_SIGN
-# 79 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 96 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_Commode::
-# 83 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 100 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 84 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 101 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_Commode, MSGBOX_SIGN
-# 85 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 102 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_Table::
-# 89 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 106 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 90 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 107 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_Table, MSGBOX_SIGN
-# 91 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 108 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_Plant::
-# 95 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 112 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 96 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 113 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_Plant, MSGBOX_SIGN
-# 97 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 114 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_RockDisplay1::
-# 101 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 118 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 102 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 119 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_Stone1, MSGBOX_SIGN
-# 103 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 120 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_RockDisplay2::
-# 107 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 124 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 108 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 125 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_Stone2, MSGBOX_SIGN
-# 109 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 126 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
 DevonsHouse_Emerald::
-# 113 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 130 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	lockall
-# 114 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 131 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_StoneEmerald, MSGBOX_SIGN
-# 115 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 132 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	applymovement 1, Movement_DevonsHouse_Emerald
-# 116 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 133 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_DevonsEmerald1, MSGBOX_SIGN
-# 117 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 134 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	applymovement 1, Common_Movement_ExclamationMark
-# 118 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 135 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	msgbox RustboroCity_DevonsHouse_Text_DevonsEmerald2, MSGBOX_SIGN
-# 119 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 136 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	releaseall
 	return
 
 
-# 123 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 140 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 Movement_DevonsHouse_Emerald:
-# 124 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 141 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	walk_left
-# 124 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 141 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	walk_left
-# 125 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 142 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	walk_up
-# 126 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 143 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	face_left
+	step_end
+
+# 267 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+RustboroCity_DevonsHouse_Mvmt_Devon_Welcome:
+# 268 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	face_right
+# 269 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+	face_down
+# 270 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	face_left
 	step_end
 
 RustboroCity_DevonsHouse_Text_Fridge::
-# 129 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 146 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "It's a small fridge...\n"
 	.string "Is this really enough for one person?$"
 
 RustboroCity_DevonsHouse_Text_Sink::
-# 134 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 151 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "A sink for washing dishes.\n"
 	.string "Does DEVON do this himself every day?$"
 
 RustboroCity_DevonsHouse_Text_Bed::
-# 139 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 156 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "The bed seems almost too small.\n"
 	.string "$"
 
 RustboroCity_DevonsHouse_Text_Commode::
-# 143 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 160 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "An old commode, where items are\n"
 	.string "arranged neatly.$"
 
 RustboroCity_DevonsHouse_Text_Table::
-# 147 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 164 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "A very small table. It's probably only\n"
 	.string "enough for a quick snack.$"
 
 RustboroCity_DevonsHouse_Text_Plant::
-# 151 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 168 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "A simple houseplant.\n"
 	.string "It's well-watered, but could use some\l"
 	.string "high-quality mulch.$"
 
 RustboroCity_DevonsHouse_Text_FirstArrival::
-# 156 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 173 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: Well, here we are!\n"
 	.string "This is my place.\p"
 	.string "I know it's not much, but it's home.$"
 
 RustboroCity_DevonsHouse_Text_FirstArrival2::
-# 163 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 180 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: We're in the company housing\n"
 	.string "district. It's where all the employees\l"
 	.string "of MAUVILLE MINING live. Or, former\l"
@@ -274,29 +316,30 @@ RustboroCity_DevonsHouse_Text_FirstArrival2::
 	.string "have now. But I think it was worth it.$"
 
 RustboroCity_DevonsHouse_Text_FirstArrival3::
-# 173 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 190 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: What about you? What brings you\n"
 	.string "here? And why were those people after\l"
 	.string "you?$"
 
 RustboroCity_DevonsHouse_Text_FirstArrival4::
-# 179 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 196 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: I just realized I only have one\n"
 	.string "chair... That's a bit embarrassing. Why\l"
 	.string "don't you sit down? I'll stand. It's not\l"
 	.string "often I have company.$"
 
 RustboroCity_DevonsHouse_Text_FirstArrival5::
-# 185 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 202 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "... ... ...\p"
 	.string "DEVON: So you're the PRINCESS of EVER\n"
 	.string "GRANDE? And you were kidnapped?!\p"
 	.string "By who? ... ... ...\p"
 	.string "You're saying they looked like mining\n"
-	.string "company employees?!$"
+	.string "company employees?! That's really\l"
+	.string "strange...$"
 
 RustboroCity_DevonsHouse_Text_FirstArrival6::
-# 194 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 212 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: That's strange... And very bad. I\n"
 	.string "can't imagine how frightening that is. I\l"
 	.string "hope you know I'd never sell you out. Is\l"
@@ -305,7 +348,7 @@ RustboroCity_DevonsHouse_Text_FirstArrival6::
 	.string "home...$"
 
 RustboroCity_DevonsHouse_Text_FirstArrival7::
-# 201 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 219 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: I got it! We can go to SLATEPORT\n"
 	.string "CITY! They have a ferry service. Maybe\l"
 	.string "there's one that'll be departing for\l"
@@ -314,40 +357,38 @@ RustboroCity_DevonsHouse_Text_FirstArrival7::
 	.string "really don't want to stay here.$"
 
 RustboroCity_DevonsHouse_Text_Stone1::
-# 209 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 227 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "It's a piece of PYRITE.$"
 
 RustboroCity_DevonsHouse_Text_Stone2::
-# 213 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 231 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "It's a regular ROCK from Rustboro\n"
 	.string "Caves.$"
 
 RustboroCity_DevonsHouse_Text_StoneEmerald::
-# 217 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 235 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "It's a fake emerald.$"
 
 RustboroCity_DevonsHouse_Text_DevonsEmerald1::
-# 221 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 239 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: That's my most prized\n"
 	.string "possession, a real emerald.$"
 
 RustboroCity_DevonsHouse_Text_DevonsEmerald2::
-# 225 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 243 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: You mean it's fake? It's\n"
 	.string "actually green fluorite...? That's\l"
 	.string "interesting! You have a sharp eye! I\l"
-	.string "don't even know what fluorite is... heh.\l"
-	.string "But it all sounds so interesting. I wish\l"
-	.string "I had more time to read up on the\l"
+	.string "wish I had more time to read up on the\l"
 	.string "natural world, instead of just taking\l"
 	.string "advantage of it.$"
 
 RustboroCity_DevonsHouse_Text_ShowDevonRealEmerald::
-# 233 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 250 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "You showed DEVON the REAL EMERALD.$"
 
 RustboroCity_DevonsHouse_Text_DevonsEmerald3::
-# 237 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
+# 254 "data/maps/RustboroCity_CuttersHouse/scripts.pory"
 	.string "DEVON: So that's a real emerald... I see,\n"
 	.string "the color is a bit more bluish-green.\l"
 	.string "Thank you for showing me. I guess even\l"

@@ -59,7 +59,6 @@ MeteorFalls_StevensCave_Text_MyPredictionCameTrue:
 `
 
 script MeteorFalls_StevensCave_EventScript_Devon {
-    # call_if_eq(VAR_UNUSED_0x408B, 0, MeteorFalls_StevensCave_EventScript_Devon_Is_Worried)
     call_if_eq(VAR_UNUSED_0x408B, 1, MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer)
     # call_if_eq(VAR_UNUSED_0x408B, 2, MeteorFalls_StevensCave_EventScript_Devon_FollowingPlayer)
 }
@@ -111,7 +110,7 @@ script MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer {
     }
     msgbox(Devon_Nice_To_Meet_You, type=MSGBOX_NPC)
     msgbox(Devon_LetsGo, type=MSGBOX_AUTOCLOSE)
-    setfollowernpc(localId=LOCALID_DEVON, flags=FOLLOWER_NPC_FLAG_ALL, script=Devon_Follower_Dialogue, battlePartner=PARTNER_DEVON)
+    setfollowernpc(localId=LOCALID_DEVON, flags=FNPC_LEAVE_ROUTE | FNPC_ALL_WATER, script=Devon_Follower_Dialogue, battlePartner=PARTNER_DEVON)
     setvar(VAR_UNUSED_0x408B, 2)
     setvar(VAR_BELDUMS_CAVE_STATE, 0)
     setvar(VAR_METEOR_FALLS_STATE, 2)
@@ -123,11 +122,8 @@ script MeteorFalls_StevensCave_EventScript_Devon_FollowingPlayer {
     # This is executed whenever player talks to Devon after you let him join you.
     # First check if Devon is already following you. If not, add follower.
     # If he's already following you, then play his dialogue.
-    lockall
     //applymovement(LOCALID_DEVON, Common_Movement_Delay48)
     msgbox(Devon_LetsGo, type=MSGBOX_NPC)
-    setfollowernpc(LOCALID_DEVON, FNPC_ALL, PARTNER_DEVON)
-    releaseall
 }
 
 script TestFollow {

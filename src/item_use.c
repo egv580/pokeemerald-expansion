@@ -1006,12 +1006,8 @@ static void Task_UseGoldenRepel(u8 taskId)
 {
     if (!IsSEPlaying())
     {
-        VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(gSpecialVar_ItemId));
-    #if VAR_LAST_REPEL_LURE_USED != 0
-        VarSet(VAR_LAST_REPEL_LURE_USED, gSpecialVar_ItemId);
-    #endif
-        RemoveUsedItem();
-        //RemoveBagItem(ITEM_GOLDEN_REPEL, 1);
+        //RemoveUsedItem();
+        RemoveBagItem(ITEM_GOLDEN_REPEL, 1);
         //RemoveBagItem(gSpecialVar_ItemId, 1);
         DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);   
     }

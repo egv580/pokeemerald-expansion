@@ -1079,6 +1079,12 @@ static bool8 IsWildLevelAllowedByRepel(u8 wildLevel)
 {
     u8 i;
 
+    if (VarGet(VAR_GOLDEN_REPEL_STATE) == 1)
+        return FALSE;
+
+    if (VarGet(VAR_GOLDEN_REPEL_STATE) == 0)
+        return TRUE;
+
     if (!REPEL_STEP_COUNT)
         return TRUE;
 

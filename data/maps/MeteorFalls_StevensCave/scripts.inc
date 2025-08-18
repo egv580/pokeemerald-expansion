@@ -116,363 +116,357 @@ MeteorFalls_StevensCave_Text_MyPredictionCameTrue:
 	.string "Fufufu, even I couldn't tell you that.$"
 
 MeteorFalls_StevensCave_EventScript_Devon::
-# 63 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 62 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	call_if_eq VAR_UNUSED_0x408B, 1, MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer
 	return
 
 
 MeteorFalls_StevensCave_EventScript_Devon_Is_Worried::
-# 69 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 68 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	lockall
-# 70 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 69 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	special SpawnCameraObject
-# 71 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 70 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = OBJ_EVENT_ID_CAMERA, movements = CameraMovement_1
+# 71 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+	waitmovement OBJ_EVENT_ID_CAMERA
 # 72 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	waitmovement OBJ_EVENT_ID_CAMERA
-# 73 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Confused_Text1, type = MSGBOX_NPC
-# 74 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 73 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = LOCALID_DEVON, movements = MeteorFallsMovement_Devon_Confused_1
+# 74 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+	waitmovement LOCALID_DEVON
 # 75 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	waitmovement LOCALID_DEVON
-# 76 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Confused_Text2, type = MSGBOX_NPC
-# 77 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 76 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = OBJ_EVENT_ID_CAMERA, movements = MeteorFallsMovement_Devon_Confused_2
-# 78 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 77 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = LOCALID_DEVON, movements = MeteorFallsMovement_Devon_Confused_2
+# 78 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+	waitmovement LOCALID_DEVON
 # 79 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	waitmovement LOCALID_DEVON
-# 80 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Confused_Text3, type = MSGBOX_NPC
-# 81 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 80 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = LOCALID_DEVON, movements = MeteorFallsMovement_Devon_Confused_3
-# 82 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 81 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	waitmovement LOCALID_DEVON
-# 83 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 82 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Confused_Text4, type = MSGBOX_NPC
-# 84 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 83 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = LOCALID_DEVON, movements = MeteorFallsMovement_Devon_Confused_4
-# 85 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 84 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Confused_Text5, type = MSGBOX_NPC
-# 86 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 85 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = OBJ_EVENT_ID_CAMERA, movements = ReturnCameraToPlayer1
-# 87 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 86 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	waitmovement OBJ_EVENT_ID_CAMERA
-# 88 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 87 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	setvar VAR_UNUSED_0x408B, 1
-# 89 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 88 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	special RemoveCameraObject
-# 90 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 89 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	releaseall
 	return
 
 
 MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer::
-# 95 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 94 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	lockall
-# 96 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 95 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	faceplayer
-# 97 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 96 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = LOCALID_DEVON, movements = Common_Movement_ExclamationMark
-# 98 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 97 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Sees_Player_Text, type = MSGBOX_YESNO
-# 99 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 98 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer_2
-# 103 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 102 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Question_Yes, type = MSGBOX_NPC
 MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer_1:
-# 105 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 104 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	playse SE_PIN
-# 106 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 105 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	applymovement localId = LOCALID_DEVON, movements = Common_Movement_QuestionMark
-# 107 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 106 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	waitse
-# 108 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 107 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Ask_To_Tag_Along, type = MSGBOX_YESNO
 MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer_6:
-# 109 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 108 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_ne MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer_7
-# 112 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 111 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Nice_To_Meet_You, type = MSGBOX_NPC
-# 113 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 112 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_LetsGo, type = MSGBOX_AUTOCLOSE
+# 113 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+	setfollowernpc localId = LOCALID_DEVON, flags = FNPC_LEAVE_ROUTE | FNPC_ALL_WATER, script = Devon_Follower_Dialogue, battlePartner = PARTNER_DEVON
 # 114 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	setfollowernpc localId = LOCALID_DEVON, flags = FOLLOWER_NPC_FLAG_ALL, script = Devon_Follower_Dialogue, battlePartner = PARTNER_DEVON
-# 115 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	setvar VAR_UNUSED_0x408B, 2
-# 116 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 115 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	setvar VAR_BELDUMS_CAVE_STATE, 0
-# 117 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 116 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	setvar VAR_METEOR_FALLS_STATE, 2
-# 118 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 117 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	setflag FLAG_MET_DEVON
-# 119 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 118 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	releaseall
 	return
 
 MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer_2:
-# 100 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 99 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Question_No, type = MSGBOX_NPC
 	goto MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer_1
 
 MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer_7:
-# 110 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 109 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_I_Would_Mind, type = MSGBOX_YESNO
 	goto MeteorFalls_StevensCave_EventScript_Devon_NoticedPlayer_6
 
 
 MeteorFalls_StevensCave_EventScript_Devon_FollowingPlayer::
 # 126 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	lockall
-# 128 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_LetsGo, type = MSGBOX_NPC
-# 129 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	setfollowernpc LOCALID_DEVON, FNPC_ALL, PARTNER_DEVON
-# 130 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	releaseall
 	return
 
 
 TestFollow::
-# 134 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 130 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	setfollowernpc 2, FNPC_ALL
-# 135 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 131 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_LetsGo, type = MSGBOX_DEFAULT
 	end
 
 
 MeteorFalls_StevensCave_Devons_Trailmarks::
-# 140 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 136 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	lockall
-# 141 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 137 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Mark_Spots_SignText, MSGBOX_DEFAULT
-# 142 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 138 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	releaseall
 	return
 
 
-# 145 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 141 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 CameraMovement_1:
-# 146 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 142 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_diag_northeast
-# 146 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 142 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_diag_northeast
-# 146 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 142 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_diag_northeast
 	step_end
 
-# 149 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 145 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 MeteorFallsMovement_Devon_Confused_1:
-# 150 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 146 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_in_place_left
-# 151 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 147 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_in_place_right
+	step_end
+
+# 150 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+MeteorFallsMovement_Devon_Confused_2:
+# 151 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+	walk_down
+# 151 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+	walk_down
+# 151 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+	walk_down
+# 151 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+	walk_down
 	step_end
 
 # 154 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-MeteorFallsMovement_Devon_Confused_2:
-# 155 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	walk_down
-# 155 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	walk_down
-# 155 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	walk_down
-# 155 "data/maps/MeteorFalls_StevensCave/scripts.pory"
-	walk_down
-	step_end
-
-# 158 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 MeteorFallsMovement_Devon_Confused_3:
-# 159 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 155 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_in_place_right
 	step_end
 
-# 162 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 158 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 MeteorFallsMovement_Devon_Confused_4:
-# 163 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 159 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_in_place_left
 	step_end
 
-# 166 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 162 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 MeteorFallsMovement_Devon_Confused_5:
-# 167 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 163 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	face_up
 	step_end
 
-# 170 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 166 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 MeteorFallsMovement_Devon_NoticePlayer_1:
-# 171 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 167 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	faceplayer
 	step_end
 
-# 174 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 170 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 Devon_Goto_Player_1:
-# 175 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 171 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 175 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 171 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 175 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 171 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 175 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 171 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 176 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 172 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	face_down
 	step_end
 
-# 179 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 175 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 Devon_Goto_Player_2:
-# 180 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 176 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 180 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 176 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 180 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 176 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 180 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 176 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 181 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 177 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_down
-# 181 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 177 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_down
-# 182 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 178 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	faceplayer
 	step_end
 
-# 185 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 181 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 ReturnCameraToPlayer1:
-# 187 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 183 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 187 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 183 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 187 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 183 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 188 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 184 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_up
 	step_end
 
-# 191 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 187 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 ReturnCameraToPlayer2:
-# 192 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 188 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 192 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 188 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 192 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 188 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_left
-# 193 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 189 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	walk_up
 	step_end
 
 Devon_Follower_Dialogue::
-# 304 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 300 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	facefollowernpc
-# 305 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 301 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	goto_if_set FLAG_FLOATYBALLOON_IS_ACTIVE, Devon_Follower_Dialogue_1
-# 315 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 311 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_METEOR_FALLS_STATE, 1
 	goto_if_eq Devon_Follower_Dialogue_7
-# 315 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 311 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_METEOR_FALLS_STATE, 2
 	goto_if_eq Devon_Follower_Dialogue_7
-# 325 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 321 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_METEOR_FALLS_STATE, 3
 	goto_if_eq Devon_Follower_Dialogue_17
-# 329 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 325 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_METEOR_FALLS_STATE, 4
 	goto_if_eq Devon_Follower_Dialogue_22
-# 333 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 329 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_NotGoingBackDown, type = MSGBOX_NPC
 	return
 
 Devon_Follower_Dialogue_1:
-# 306 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 302 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	random 2
-# 307 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 303 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_eq Devon_Follower_Dialogue_5
 Devon_Follower_Dialogue_4:
-# 310 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 306 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq Devon_Follower_Dialogue_12
 	return
 
 Devon_Follower_Dialogue_5:
-# 308 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 304 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Surfing_1, type = MSGBOX_NPC
 	goto Devon_Follower_Dialogue_4
 
 Devon_Follower_Dialogue_7:
-# 316 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 312 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	random 2
-# 317 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 313 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_eq Devon_Follower_Dialogue_15
 Devon_Follower_Dialogue_14:
-# 320 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 316 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq Devon_Follower_Dialogue_20
 	return
 
 Devon_Follower_Dialogue_12:
-# 311 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 307 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Surfing_2, type = MSGBOX_NPC
 	return
 
 Devon_Follower_Dialogue_15:
-# 318 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 314 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Luxury, type = MSGBOX_NPC
 	goto Devon_Follower_Dialogue_14
 
 Devon_Follower_Dialogue_17:
-# 326 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 322 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_LetsGoToExit, type = MSGBOX_NPC
 	return
 
 Devon_Follower_Dialogue_20:
-# 321 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 317 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_Luxury_2, type = MSGBOX_NPC
 	return
 
 Devon_Follower_Dialogue_22:
-# 330 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 326 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	msgbox Devon_NotGoingBackDown, type = MSGBOX_NPC
 	return
 
 
 Devon_Mark_Spots_SignText::
-# 196 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 192 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "There's an indentation in the wall,\n"
 	.string "as if someone is trying to mark their\l"
 	.string "tracks...$"
 
 Devon_Confused_Text1::
-# 201 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 197 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "???: Down to my last Potion...\n"
 	.string "And I don't have any berries left\l"
 	.string "either... This isn't good...$"
 
 Devon_Confused_Text2::
-# 207 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 203 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "I'm not even sure I remember the way\n"
 	.string "out.$"
 
 Devon_Confused_Text3::
-# 211 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 207 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "Wasn't it over there?$"
 
 Devon_Confused_Text4::
-# 215 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 211 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "No, that was a dead-end...$"
 
 Devon_Confused_Text5::
-# 219 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 215 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "All right... Don't panic. Stay calm... Don't\n"
 	.string "panic...$"
 
 Devon_Sees_Player_Text::
-# 224 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 220 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "???: Hey!\p"
 	.string "Phew, what a relief!\p"
 	.string "I've been down here the whole day and I\n"
@@ -481,7 +475,7 @@ Devon_Sees_Player_Text::
 	.string "lost. Do you know the way out?$"
 
 Devon_Question_Yes::
-# 232 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 228 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "Oh, wonderful! That's a relief.\p"
 	.string "There's still the problem of actually\n"
 	.string "making it there, though... I've run out\l"
@@ -489,14 +483,14 @@ Devon_Question_Yes::
 	.string "supplies.$"
 
 Devon_Question_No::
-# 238 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 234 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "Hmm. So it seems we're both lost...\p"
 	.string "Aside from that, I'm not even sure how\n"
 	.string "I'll make it anywhere. I've run out of\l"
 	.string "pretty much all my travelling supplies.$"
 
 Devon_Ask_To_Tag_Along::
-# 244 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 240 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "… … … … … …\p"
 	.string "A Golden Repel?\n"
 	.string "Huh, I've never heard of that...\l"
@@ -506,14 +500,14 @@ Devon_Ask_To_Tag_Along::
 	.string "with you?$"
 
 Devon_I_Would_Mind::
-# 252 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 248 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "Oh, but please! I don't think I can make\n"
 	.string "it out on my own like this... I promise I\l"
 	.string "won't be a burden!\n"
 	.string "Could I please come with you?$"
 
 Devon_Nice_To_Meet_You::
-# 257 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 253 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "Thank you so much!\n"
 	.string "By the way, my name's DEVON STONE.\p"
 	.string "I'm an ore miner by profession. My\n"
@@ -526,7 +520,7 @@ Devon_Nice_To_Meet_You::
 	.string "you!$"
 
 Devon_LetsGo::
-# 267 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 263 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "DEVON: All right, I'm ready! I'll be right\n"
 	.string "behind you.\p"
 	.string "I guess that GOLDEN REPEL will protect\n"
@@ -535,7 +529,7 @@ Devon_LetsGo::
 	.string "run into any, I'll do my best to help.$"
 
 Devon_Luxury::
-# 273 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 269 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "DEVON: I quit my job a few months ago,\n"
 	.string "so I'm not sure if I can still call myself\l"
 	.string "an ore miner...\p"
@@ -545,7 +539,7 @@ Devon_Luxury::
 	.string "world, that's becoming a bit of a luxury.$"
 
 Devon_Luxury_2::
-# 279 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 275 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "DEVON: So, are you from RUSTBORO,\n"
 	.string "{PLAYER}?\p"
 	.string "… … … … … …\p"
@@ -554,23 +548,23 @@ Devon_Luxury_2::
 	.string "met, after all.$"
 
 Devon_Surfing_1::
-# 285 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 281 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "DEVON: We're surfing! We're actually\n"
 	.string "surfing!$"
 
 Devon_Surfing_2::
-# 289 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 285 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "DEVON: I probably shouldn't have\n"
 	.string "climbed that waterfall...\p"
 	.string "I'd have no idea how to get down by\n"
 	.string "myself.$"
 
 Devon_LetsGoToExit::
-# 295 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 291 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "DEVON: Let's go!$"
 
 Devon_NotGoingBackDown::
-# 299 "data/maps/MeteorFalls_StevensCave/scripts.pory"
+# 295 "data/maps/MeteorFalls_StevensCave/scripts.pory"
 	.string "DEVON: We're not going down there if\n"
 	.string "there are people chasing you. Let's find\l"
 	.string "another path.$"

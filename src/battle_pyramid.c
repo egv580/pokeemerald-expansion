@@ -1664,6 +1664,8 @@ u8 InMeteorFalls(void)
         return 1;
     else if (gMapHeader.mapLayoutId == LAYOUT_METEOR_FALLS_B1F_2R)
         return 1;
+    else if (gMapHeader.mapLayoutId == LAYOUT_METEOR_FALLS_STEVENS_CAVE)
+        return 1;
     else
         return FALSE;
 }

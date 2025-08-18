@@ -106,6 +106,8 @@
 #line 46
     [DIFFICULTY_NORMAL][PARTNER_DEVON] =
     {
+#line 47
+        .trainerName = _("DEVON"),
 #line 48
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
 #line 49

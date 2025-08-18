@@ -1,6 +1,17 @@
 raw `
 RustboroCity_CuttersHouse_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, RustboroCity_CuttersHouse_OnLoad
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE RustboroCity_CuttersHouse_OnWarp
 	.byte 0
+
+RustboroCity_CuttersHouse_OnLoad:
+	destroyfollowernpc
+	end
+
+RustboroCity_CuttersHouse_OnWarp:
+	goto_if_eq VAR_TEMP_0, 0, RustboroCity_DevonsHouse_EventScript_FirstVisit
+	end
+
 
 RustboroCity_CuttersHouse_EventScript_Cutter::
 	lock
@@ -53,10 +64,16 @@ RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees:
 
 `
 
-script RustbotoCity_DevonsHouse_EventScript_Devon {
+script RustboroCity_DevonsHouse_EventScript_Devon {
 	lockall
-	faceplayer
-	msgbox(RustboroCity_DevonsHouse_Text_FirstArrival, MSGBOX_NPC)
+	releaseall
+}
+
+script RustboroCity_DevonsHouse_EventScript_FirstVisit {
+	lockall
+	applymovement(LOCALID_RUSTBORO_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome)
+	waitmovement
+	msgbox(RustboroCity_DevonsHouse_Text_FirstArrival, MSGBOX_AUTOCLOSE)
 	releaseall
 
 }
@@ -188,6 +205,7 @@ text RustboroCity_DevonsHouse_Text_FirstArrival5 {
     "By who?"
     "... ... ...\p"
     "You're saying they looked like mining company employees?!"
+	"That's really strange..."
     )
 }
 
@@ -225,7 +243,6 @@ text RustboroCity_DevonsHouse_Text_DevonsEmerald1 {
 text RustboroCity_DevonsHouse_Text_DevonsEmerald2 {
     format("DEVON: You mean it's fake? It's actually green fluorite...?"
 	"That's interesting! You have a sharp eye!"
-	"I don't even know what fluorite is... heh. But it all sounds so interesting."
 	"I wish I had more time to read up on the natural world, instead of just taking advantage of it."
 	)
 }
@@ -245,4 +262,10 @@ text RustboroCity_DevonsHouse_Text_DevonsEmerald3 {
 	"So it was a gift from your father as well. I can tell it must be special to you."
 	"I promise I'll help you get back to your family."
 	)
+}
+
+movement RustboroCity_DevonsHouse_Mvmt_Devon_Welcome {
+	face_right
+	face_down
+	face_left
 }

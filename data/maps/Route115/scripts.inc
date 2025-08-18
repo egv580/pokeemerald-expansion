@@ -346,3 +346,13 @@ Route115_Movement_Goons:
 # 177 "data/maps/Route115/scripts.pory"
 	walk_in_place_up
 	step_end
+
+Route115_Script_WarpToDevonsHouse::
+# 182 "data/maps/Route115/scripts.pory"
+	playse SE_WARP_OUT
+# 183 "data/maps/Route115/scripts.pory"
+	warp MAP_RUSTBORO_CITY_CUTTERS_HOUSE, 5, 4
+# 184 "data/maps/Route115/scripts.pory"
+	waitstate
+	return
+

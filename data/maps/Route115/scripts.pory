@@ -176,3 +176,10 @@ script Route115_Script_MiningGoons {
 movement Route115_Movement_Goons{
     walk_in_place_up
 }
+
+
+script Route115_Script_WarpToDevonsHouse {
+	playse(SE_WARP_OUT)
+    warp(MAP_RUSTBORO_CITY_CUTTERS_HOUSE, 5, 4)
+	waitstate
+}

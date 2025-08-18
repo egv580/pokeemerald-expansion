@@ -111,6 +111,7 @@ static bool8 EscalatorWarpIn_WaitForMovement(struct Task *);
 static bool8 EscalatorWarpIn_End(struct Task *);
 
 static void Task_UseWaterfall(u8);
+static void Task_UseBalloonWaterfall(u8);
 static bool8 WaterfallFieldEffect_Init(struct Task *, struct ObjectEvent *);
 static bool8 WaterfallFieldEffect_ShowMon(struct Task *, struct ObjectEvent *);
 static bool8 WaterfallFieldEffect_WaitForShowMon(struct Task *, struct ObjectEvent *);
@@ -196,11 +197,14 @@ static void SpriteCB_FieldMoveMonWaitAfterCry(struct Sprite *);
 static void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *);
 
 static void Task_SurfFieldEffect(u8);
+static void Task_BalloonSurfFieldEffect(u8);
 static void SurfFieldEffect_Init(struct Task *);
 static void SurfFieldEffect_FieldMovePose(struct Task *);
 static void SurfFieldEffect_ShowMon(struct Task *);
 static void SurfFieldEffect_JumpOnSurfBlob(struct Task *);
+static void BalloonSurfFieldEffect_JumpOnSurfBlob(struct Task *);
 static void SurfFieldEffect_End(struct Task *);
+static void BalloonSurfFieldEffect_End(struct Task *);
 
 static void SpriteCB_NPCFlyOut(struct Sprite *);
 
@@ -657,6 +661,13 @@ static bool8 (*const sWaterfallFieldEffectFuncs[])(struct Task *, struct ObjectE
     WaterfallFieldEffect_Init,
     WaterfallFieldEffect_ShowMon,
     WaterfallFieldEffect_WaitForShowMon,
+    WaterfallFieldEffect_RideUp,
+    WaterfallFieldEffect_ContinueRideOrEnd,
+};
+
+static bool8 (*const sBalloonWaterfallFieldEffectFuncs[])(struct Task *, struct ObjectEvent *) =
+{
+    WaterfallFieldEffect_Init,
     WaterfallFieldEffect_RideUp,
     WaterfallFieldEffect_ContinueRideOrEnd,
 };
@@ -1941,9 +1952,22 @@ bool8 FldEff_UseWaterfall(void)
     return FALSE;
 }
 
+bool8 FldEff_UseBalloonWaterfall(void)
+{
+    u8 taskId;
+    taskId = CreateTask(Task_UseBalloonWaterfall, 0xff);
+    Task_UseBalloonWaterfall(taskId);
+    return FALSE;
+}
+
 static void Task_UseWaterfall(u8 taskId)
 {
     while (sWaterfallFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId], &gObjectEvents[gPlayerAvatar.objectEventId]));
+}
+
+static void Task_UseBalloonWaterfall(u8 taskId)
+{
+    while (sBalloonWaterfallFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId], &gObjectEvents[gPlayerAvatar.objectEventId]));
 }
 
 static bool8 WaterfallFieldEffect_Init(struct Task *task, struct ObjectEvent *objectEvent)
@@ -1953,6 +1977,7 @@ static bool8 WaterfallFieldEffect_Init(struct Task *task, struct ObjectEvent *ob
     task->tState++;
     return FALSE;
 }
+
 
 static bool8 WaterfallFieldEffect_ShowMon(struct Task *task, struct ObjectEvent *objectEvent)
 {
@@ -3242,7 +3267,7 @@ u8 FldEff_UseSurf(void)
 
 u8 FldEff_SurfWithBalloon(void)
 {
-    u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
+    u8 taskId = CreateTask(Task_BalloonSurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
     Overworld_ClearSavedMusic();
     Overworld_ChangeMusicTo(MUS_SURF);
@@ -3257,9 +3282,20 @@ static void (*const sSurfFieldEffectFuncs[])(struct Task *) = {
     SurfFieldEffect_End,
 };
 
+static void (*const sBalloonSurfFieldEffectFuncs[])(struct Task *) = {
+    SurfFieldEffect_Init,
+    BalloonSurfFieldEffect_JumpOnSurfBlob,
+    BalloonSurfFieldEffect_End,
+};
+
 static void Task_SurfFieldEffect(u8 taskId)
 {
     sSurfFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
+}
+
+static void Task_BalloonSurfFieldEffect(u8 taskId)
+{
+    sBalloonSurfFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void SurfFieldEffect_Init(struct Task *task)
@@ -3318,6 +3354,23 @@ static void SurfFieldEffect_JumpOnSurfBlob(struct Task *task)
     }
 }
 
+static void BalloonSurfFieldEffect_JumpOnSurfBlob(struct Task *task)
+{
+    struct ObjectEvent *objectEvent;
+    objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
+    ObjectEventClearHeldMovementIfFinished(objectEvent);
+    ObjectEventSetHeldMovement(objectEvent, GetJumpSpecialMovementAction(objectEvent->movementDirection));
+    FollowerNPC_FollowerToWater();
+
+    gFieldEffectArguments[0] = task->tDestX;
+    gFieldEffectArguments[1] = task->tDestY;
+    gFieldEffectArguments[2] = gPlayerAvatar.objectEventId;
+    objectEvent->fieldEffectSpriteId = FieldEffectStart(FLDEFF_SURF_BLOB);
+    task->tState++;
+
+}
+
 static void SurfFieldEffect_End(struct Task *task)
 {
     struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
@@ -3334,6 +3387,25 @@ static void SurfFieldEffect_End(struct Task *task)
         UnlockPlayerFieldControls();
         FieldEffectActiveListRemove(FLDEFF_USE_SURF);
         DestroyTask(FindTaskIdByFunc(Task_SurfFieldEffect));
+    }
+}
+
+static void BalloonSurfFieldEffect_End(struct Task *task)
+{
+    struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *followerObject = GetFollowerObject();
+    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
+    {
+        gPlayerAvatar.preventStep = FALSE;
+        gPlayerAvatar.flags &= ~PLAYER_AVATAR_FLAG_CONTROLLABLE;
+        ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(objectEvent->movementDirection));
+        if (followerObject)
+            ObjectEventClearHeldMovementIfFinished(followerObject);
+        SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_PLAYER_AND_MON);
+        UnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        FieldEffectActiveListRemove(FLDEFF_SURF_WITH_BALLOON);
+        DestroyTask(FindTaskIdByFunc(Task_BalloonSurfFieldEffect));
     }
 }
 

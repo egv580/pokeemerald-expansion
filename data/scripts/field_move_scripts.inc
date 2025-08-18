@@ -391,6 +391,22 @@ Text_WantToWaterfall:
 Text_MonUsedWaterfall:
 	.string "{STR_VAR_1} used WATERFALL.$"
 
+EventScript_UseFloatyBalloonWaterfall::
+	lockall
+	msgbox Text_WantToFloatWaterfall, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndWaterfall
+	msgbox Text_UsedFloatWaterfall, MSGBOX_DEFAULT
+	dofieldeffect FLDEFF_USE_WATERFALL
+	goto EventScript_EndWaterfall
+
+Text_UsedFloatWaterfall:
+	.string "{PLAYER} used the FLOATY BALLOON.$"
+
+Text_WantToFloatWaterfall:
+	.string "It's a large waterfall.\n"
+	.string "Would you like to go up\l"
+	.string "on the FLOATY BALLOON?$"
+
 EventScript_UseDive::
 	lockall
 	checkpartymove MOVE_DIVE
