@@ -7,7 +7,7 @@ Unknown_Tunnel2_MapScripts::
 
 Unknown_Tunnel_Room2_Goon1_Script::
 # 7 "data/maps/Unknown_Tunnel2/scripts.pory"
-	trainerbattle_single trainer = TRAINER_GRUNT_AQUA_HIDEOUT_3, intro_text = Unknown_Tunnel_Room2_Goon1_Intro_Text, lose_text = Unknown_Tunnel_Room2_Goon1_Lose_Text event_script = Unknown_Tunnel_Room2_Goon1_After_Defeat
+	trainerbattle_single trainer = TRAINER_GOON_UNK_TUNNEL_3, intro_text = Unknown_Tunnel_Room2_Goon1_Intro_Text, lose_text = Unknown_Tunnel_Room2_Goon1_Lose_Text event_script = Unknown_Tunnel_Room2_Goon1_After_Defeat
 # 12 "data/maps/Unknown_Tunnel2/scripts.pory"
 	msgbox Unknown_Tunnel_Room2_Goon1_Second_Conversation, MSGBOX_NPC
 	return

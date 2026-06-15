@@ -446,7 +446,15 @@
     "UltraDeepSea",
     "RustboroCaves1",
     "UltraDeepSea_Entrance",
-    "UnknownTunnelBossRoom"
+    "UnknownTunnelBossRoom",
+    "RustboroCaves_MeteorFallsPath",
+    "RustboroCaves_MeteorFallsPath_B1F",
+    "RustboroCaves2",
+    "EverGrandeCave1",
+    "EverGrandeCave2",
+    "EverGrandeCaves3",
+    "EverGrandeCave2_5",
+    "EverGrandeCave4"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",

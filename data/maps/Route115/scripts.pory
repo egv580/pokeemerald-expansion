@@ -179,7 +179,7 @@ movement Route115_Movement_Goons{
 
 
 script Route115_Script_WarpToDevonsHouse {
-	playse(SE_WARP_OUT)
     warp(MAP_RUSTBORO_CITY_CUTTERS_HOUSE, 5, 4)
 	waitstate
+	delay(30)
 }

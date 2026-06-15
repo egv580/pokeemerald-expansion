@@ -5852,6 +5852,7 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_MAGMA_LEADER:
             return MUS_VS_AQUA_MAGMA_LEADER;
         case TRAINER_CLASS_MINING:
+        case TRAINER_CLASS_BRANCH_LEADER:
         case TRAINER_CLASS_TEAM_MAGMA:
         case TRAINER_CLASS_AQUA_ADMIN:
         case TRAINER_CLASS_MAGMA_ADMIN:

@@ -87,7 +87,7 @@ EverGrandeCity_BerryLadyText:
 # 44 "data/maps/EverGrandeCity/scripts.pory"
 	.string "These berries are becoming endangered\n" 
 # 45 "data/maps/EverGrandeCity/scripts.pory"
-    .string "on the mainland due to harsh industrial\n"
+    .string "on the mainland due to harsh industrial\l"
 # 46 "data/maps/EverGrandeCity/scripts.pory"
     .string "practices.\p"
 # 47 "data/maps/EverGrandeCity/scripts.pory"
@@ -271,76 +271,74 @@ EverGrandeCity_BerryLadyScript::
 # 164 "data/maps/EverGrandeCity/scripts.pory"
 	lockall
 # 165 "data/maps/EverGrandeCity/scripts.pory"
-	faceplayer
-# 166 "data/maps/EverGrandeCity/scripts.pory"
 	msgbox EverGrandeCity_BerryLadyText, MSGBOX_NPC
-# 167 "data/maps/EverGrandeCity/scripts.pory"
+# 166 "data/maps/EverGrandeCity/scripts.pory"
 	releaseall
 	return
 
 
 EverGrandeCity_Clyde_Garden::
-# 172 "data/maps/EverGrandeCity/scripts.pory"
+# 171 "data/maps/EverGrandeCity/scripts.pory"
 	lockall
-# 173 "data/maps/EverGrandeCity/scripts.pory"
+# 172 "data/maps/EverGrandeCity/scripts.pory"
 	faceplayer
-# 174 "data/maps/EverGrandeCity/scripts.pory"
+# 173 "data/maps/EverGrandeCity/scripts.pory"
 	msgbox EverGrandeCity_Text_Clyde_Garden, type = MSGBOX_NPC
-# 175 "data/maps/EverGrandeCity/scripts.pory"
+# 174 "data/maps/EverGrandeCity/scripts.pory"
 	msgbox EverGrandeCity_Clyde_Garden_Text_0, type = MSGBOX_YESNO
-# 176 "data/maps/EverGrandeCity/scripts.pory"
+# 175 "data/maps/EverGrandeCity/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq EverGrandeCity_Clyde_Garden_2
-# 184 "data/maps/EverGrandeCity/scripts.pory"
+# 183 "data/maps/EverGrandeCity/scripts.pory"
 	msgbox EverGrandeCity_Text_Clyde_DontChallenge, MSGBOX_DEFAULT
-# 185 "data/maps/EverGrandeCity/scripts.pory"
+# 184 "data/maps/EverGrandeCity/scripts.pory"
 	waitmessage
-# 186 "data/maps/EverGrandeCity/scripts.pory"
+# 185 "data/maps/EverGrandeCity/scripts.pory"
 	applymovement LOCALID_CLYDE, EverGrandeCity_Clyde_DontChallenge_Movement
 EverGrandeCity_Clyde_Garden_1:
-# 188 "data/maps/EverGrandeCity/scripts.pory"
+# 187 "data/maps/EverGrandeCity/scripts.pory"
 	releaseall
 	return
 
 EverGrandeCity_Clyde_Garden_2:
-# 177 "data/maps/EverGrandeCity/scripts.pory"
+# 176 "data/maps/EverGrandeCity/scripts.pory"
 	trainerbattle_single trainer = TRAINER_CLYDE_1, intro_text = EverGrandeCity_Text_Clyde_AcceptChallenge, lose_text = ClydeLoseText1 event_script = Clyde_Postbattle_Outro
 	goto EverGrandeCity_Clyde_Garden_1
 
 
-# 191 "data/maps/EverGrandeCity/scripts.pory"
+# 190 "data/maps/EverGrandeCity/scripts.pory"
 EverGrandeCity_Clyde_DontChallenge_Movement:
-# 192 "data/maps/EverGrandeCity/scripts.pory"
+# 191 "data/maps/EverGrandeCity/scripts.pory"
 	face_up
 	step_end
 
 EverGrandeCity_Battle_Clyde::
-# 196 "data/maps/EverGrandeCity/scripts.pory"
+# 195 "data/maps/EverGrandeCity/scripts.pory"
 	trainerbattle_single trainer = TRAINER_CLYDE_1, intro_text = EverGrandeCity_Text_Clyde_AcceptChallenge, lose_text = ClydeLoseText1
-# 197 "data/maps/EverGrandeCity/scripts.pory"
+# 196 "data/maps/EverGrandeCity/scripts.pory"
 	applymovement LOCALID_CLYDE, ClydeLoseStepBack
-# 198 "data/maps/EverGrandeCity/scripts.pory"
+# 197 "data/maps/EverGrandeCity/scripts.pory"
 	msgbox Clyde_Postbattle_Outro_Text, type = MSGBOX_AUTOCLOSE
 	return
 
 
 Clyde_Postbattle_Outro::
-# 202 "data/maps/EverGrandeCity/scripts.pory"
+# 201 "data/maps/EverGrandeCity/scripts.pory"
 	applymovement LOCALID_CLYDE, ClydeLoseStepBack
-# 203 "data/maps/EverGrandeCity/scripts.pory"
+# 202 "data/maps/EverGrandeCity/scripts.pory"
 	msgbox Clyde_Postbattle_Outro_Text, type = MSGBOX_AUTOCLOSE
 	return
 
 
 EverGrandeCity_Temp_TruckWarp::
-# 207 "data/maps/EverGrandeCity/scripts.pory"
+# 206 "data/maps/EverGrandeCity/scripts.pory"
 	warp map = MAP_INSIDE_OF_TRUCK, a = 2, b = 2
 	return
 
 
-# 211 "data/maps/EverGrandeCity/scripts.pory"
+# 210 "data/maps/EverGrandeCity/scripts.pory"
 ClydeLoseStepBack:
-# 212 "data/maps/EverGrandeCity/scripts.pory"
+# 211 "data/maps/EverGrandeCity/scripts.pory"
 	walk_up
 	step_end
 
@@ -353,7 +351,7 @@ EverGrandeCity_Make_Devon_Wait_Text_1:
 	.string "Ok, let's keep going.$"
 
 EverGrandeCity_Clyde_Garden_Text_0:
-# 175 "data/maps/EverGrandeCity/scripts.pory"
+# 174 "data/maps/EverGrandeCity/scripts.pory"
 	.string "Challenge this guy?$"
 
 EverGrandeCity_Make_Devon_Wait_Text::
@@ -369,29 +367,29 @@ EverGrandeCity_HouseSign::
 	.string "To Devon's Cave$"
 
 EverGrandeCity_CliffMan1::
-# 215 "data/maps/EverGrandeCity/scripts.pory"
+# 214 "data/maps/EverGrandeCity/scripts.pory"
 	.string "Urgh... I just looked down and realized\n"
 	.string "how high up we are. Now I'm getting\l"
 	.string "dizzy...$"
 
 EverGrandeCity_CliffMan2::
-# 219 "data/maps/EverGrandeCity/scripts.pory"
+# 218 "data/maps/EverGrandeCity/scripts.pory"
 	.string "By the way, is that a cave down there,\n"
 	.string "or is it just me?$"
 
 EverGrandeCity_Text_Clyde_Garden::
-# 223 "data/maps/EverGrandeCity/scripts.pory"
+# 222 "data/maps/EverGrandeCity/scripts.pory"
 	.string "???: Just so you know, I'm only coming\n"
 	.string "to your birthday banquet to be polite.\p"
 	.string "Oh, you thought that was impolite of\n"
 	.string "me? Too bad.$"
 
 EverGrandeCity_Text_Clyde_DontChallenge::
-# 229 "data/maps/EverGrandeCity/scripts.pory"
+# 228 "data/maps/EverGrandeCity/scripts.pory"
 	.string "???: Yeah, that's what I thought.$"
 
 EverGrandeCity_Text_Clyde_AcceptChallenge::
-# 233 "data/maps/EverGrandeCity/scripts.pory"
+# 232 "data/maps/EverGrandeCity/scripts.pory"
 	.string "???: You're right, I do have a POKeMON\n"
 	.string "of my own.\p"
 	.string "My family considers battling to be a\n"
@@ -400,29 +398,29 @@ EverGrandeCity_Text_Clyde_AcceptChallenge::
 	.string "So bring it!$"
 
 ClydeLoseText1::
-# 239 "data/maps/EverGrandeCity/scripts.pory"
+# 238 "data/maps/EverGrandeCity/scripts.pory"
 	.string "Wait, you're actually good at this...?$"
 
 EverGrandeCity_Zigzagoon::
-# 243 "data/maps/EverGrandeCity/scripts.pory"
+# 242 "data/maps/EverGrandeCity/scripts.pory"
 	.string "ZIGZAGOON: Baw paw!$"
 
 EverGrandeCity_Wingull::
-# 247 "data/maps/EverGrandeCity/scripts.pory"
+# 246 "data/maps/EverGrandeCity/scripts.pory"
 	.string "WINGULL: Gull gull!$"
 
 EverGrandeCity_ParkGirl_1::
-# 251 "data/maps/EverGrandeCity/scripts.pory"
+# 250 "data/maps/EverGrandeCity/scripts.pory"
 	.string "Hey, want to hear a secret? I'll tell you\n"
 	.string "if you don't tell anyone else!$"
 
 EverGrandeCity_ParkGirl_No::
-# 255 "data/maps/EverGrandeCity/scripts.pory"
+# 254 "data/maps/EverGrandeCity/scripts.pory"
 	.string "Right... You're the PRINCESS, you're\n"
 	.string "high-profile!$"
 
 EverGrandeCity_ParkGirl_Yes::
-# 259 "data/maps/EverGrandeCity/scripts.pory"
+# 258 "data/maps/EverGrandeCity/scripts.pory"
 	.string "I used to be really afraid of wild\n"
 	.string "POKéMON. And people too, kind of... But\l"
 	.string "after I started battling here with my\l"
@@ -434,7 +432,7 @@ EverGrandeCity_ParkGirl_Yes::
 	.string "win!$"
 
 EverGrandeCity_TechMan_Text::
-# 263 "data/maps/EverGrandeCity/scripts.pory"
+# 262 "data/maps/EverGrandeCity/scripts.pory"
 	.string "I must say, technological advancements\n"
 	.string "continually astound me!\p"
 	.string "Just thirty years ago we all relied on\n"
@@ -443,40 +441,30 @@ EverGrandeCity_TechMan_Text::
 	.string "messages across the continent within\l"
 	.string "minutes!$"
 
-EverGrandeCity_BerryLadyText2::
-# 268 "data/maps/EverGrandeCity/scripts.pory"
-	.string "I'm a ROYAL GARDENER.\p"
-	.string "These berries are becoming endangered\n"
-	.string "on the\n"
-	.string "mainland due to harsh industrial\l"
-	.string "practices.\l"
-	.string "But the climate here is just right for\l"
-	.string "them to thrive!$"
-
 EverGrandeCity_Text_CityCenterKid::
-# 275 "data/maps/EverGrandeCity/scripts.pory"
+# 267 "data/maps/EverGrandeCity/scripts.pory"
 	.string "Today I'll go paragliding with my\n"
 	.string "brand-new motorboat! After that I'll go\l"
 	.string "swimming in my brand-new pool.$"
 
 EverGrandeCity_Text_CityCenterGentleman::
-# 279 "data/maps/EverGrandeCity/scripts.pory"
+# 271 "data/maps/EverGrandeCity/scripts.pory"
 	.string "Greetings, PRINCESS! I eagerly await\n"
 	.string "the banquet in your honor this evening!$"
 
 EverGrandeCity_Text_PastCityCenterGirl::
-# 283 "data/maps/EverGrandeCity/scripts.pory"
+# 275 "data/maps/EverGrandeCity/scripts.pory"
 	.string "I can't wait for the banquet tonight!\n"
 	.string "So much good food...$"
 
 EverGrandeCity_Text_BridgeLady::
-# 287 "data/maps/EverGrandeCity/scripts.pory"
+# 279 "data/maps/EverGrandeCity/scripts.pory"
 	.string "A stroll over the sea like this makes\n"
 	.string "one cognizant of how small we are in\l"
 	.string "this vast world.$"
 
 Clyde_Postbattle_Outro_Text::
-# 291 "data/maps/EverGrandeCity/scripts.pory"
+# 283 "data/maps/EverGrandeCity/scripts.pory"
 	.string "???: No... that can't be!\p"
 	.string "It's just because they got you a good\n"
 	.string "POKéMON.\n"

@@ -315,7 +315,7 @@
       "id": "LAYOUT_ROUTE116",
       "name": "Route116_Layout",
       "width": 100,
-      "height": 40,
+      "height": 50,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Rustboro",
       "border_filepath": "data/layouts/Route116/border.bin",
@@ -4464,7 +4464,7 @@
     {
       "id": "LAYOUT_METEOR_FALLS_SECRET_TUNNELS",
       "name": "Meteor_Falls_Secret_Tunnels_Layout",
-      "width": 21,
+      "width": 23,
       "height": 40,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_MeteorFalls",
@@ -4484,8 +4484,8 @@
     {
       "id": "LAYOUT_METEOR_FALLS_BELDUM_CAVES_2",
       "name": "MeteorFalls_BeldumCaves_2_Layout",
-      "width": 30,
-      "height": 30,
+      "width": 34,
+      "height": 34,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_MeteorFalls",
       "border_filepath": "data/layouts/MeteorFalls_BeldumCaves_2/border.bin",
@@ -4505,9 +4505,9 @@
       "id": "LAYOUT_EVER_GRANDE_CITY_PALACE_JIRACHI_SHRINE",
       "name": "EverGrandeCity_Palace_JirachiShrine_Layout",
       "width": 15,
-      "height": 35,
+      "height": 40,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Fortree",
+      "secondary_tileset": "gTileset_EverGrande",
       "border_filepath": "data/layouts/EverGrandeCity_Palace_JirachiShrine/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_Palace_JirachiShrine/map.bin"
     },
@@ -4580,6 +4580,86 @@
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/UnknownTunnelBossRoom/border.bin",
       "blockdata_filepath": "data/layouts/UnknownTunnelBossRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTBORO_CAVES_METEOR_FALLS_PATH",
+      "name": "RustboroCaves_MeteorFallsPath_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MeteorFalls",
+      "border_filepath": "data/layouts/RustboroCaves_MeteorFallsPath/border.bin",
+      "blockdata_filepath": "data/layouts/RustboroCaves_MeteorFallsPath/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTBORO_CAVES_METEOR_FALLS_PATH_B1F",
+      "name": "RustboroCaves_MeteorFallsPath_B1F_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MeteorFalls",
+      "border_filepath": "data/layouts/RustboroCaves_MeteorFallsPath_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/RustboroCaves_MeteorFallsPath_B1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTBORO_CAVES2",
+      "name": "RustboroCaves2_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/RustboroCaves2/border.bin",
+      "blockdata_filepath": "data/layouts/RustboroCaves2/map.bin"
+    },
+    {
+      "id": "LAYOUT_EVER_GRANDE_CAVE1",
+      "name": "EverGrandeCave1_Layout",
+      "width": 45,
+      "height": 46,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/EverGrandeCave1/border.bin",
+      "blockdata_filepath": "data/layouts/EverGrandeCave1/map.bin"
+    },
+    {
+      "id": "LAYOUT_EVER_GRANDE_CAVE2",
+      "name": "EverGrandeCave2_Layout",
+      "width": 21,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/EverGrandeCave2/border.bin",
+      "blockdata_filepath": "data/layouts/EverGrandeCave2/map.bin"
+    },
+    {
+      "id": "LAYOUT_EVER_GRANDE_CAVES3",
+      "name": "EverGrandeCaves3_Layout",
+      "width": 27,
+      "height": 25,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Sootopolis",
+      "border_filepath": "data/layouts/EverGrandeCaves3/border.bin",
+      "blockdata_filepath": "data/layouts/EverGrandeCaves3/map.bin"
+    },
+    {
+      "id": "LAYOUT_EVER_GRANDE_CAVE2_5",
+      "name": "EverGrandeCave2_5_Layout",
+      "width": 21,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/EverGrandeCave2_5/border.bin",
+      "blockdata_filepath": "data/layouts/EverGrandeCave2_5/map.bin"
+    },
+    {
+      "id": "LAYOUT_EVER_GRANDE_CAVE4",
+      "name": "EverGrandeCave4_Layout",
+      "width": 40,
+      "height": 35,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Sootopolis",
+      "border_filepath": "data/layouts/EverGrandeCave4/border.bin",
+      "blockdata_filepath": "data/layouts/EverGrandeCave4/map.bin"
     }
   ]
 }

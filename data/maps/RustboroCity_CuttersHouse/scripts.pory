@@ -1,17 +1,23 @@
 raw `
 RustboroCity_CuttersHouse_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, RustboroCity_CuttersHouse_OnLoad
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE RustboroCity_CuttersHouse_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, RustboroCity_CuttersHouse_OnFrame
 	.byte 0
 
-RustboroCity_CuttersHouse_OnLoad:
-	destroyfollowernpc
-	end
-
 RustboroCity_CuttersHouse_OnWarp:
-	goto_if_eq VAR_TEMP_0, 0, RustboroCity_DevonsHouse_EventScript_FirstVisit
+	map_script_2 VAR_DEVONS_HOUSE_STATE, 0, RustboroCity_DevonsHouse_EventScript_RemoveFollower
+	.2byte 0
+
+RustboroCity_CuttersHouse_OnFrame:
+	map_script_2 VAR_DEVONS_HOUSE_STATE, 0, RustboroCity_DevonsHouse_EventScript_RemoveFollower
+	.2byte 0
+
+RustboroCity_CuttersHouse_OnResume:
+	call_if_eq VAR_DEVONS_HOUSE_STATE, 0, RustboroCity_DevonsHouse_EventScript_RemoveFollower
 	end
 
+RustboroCity_CuttersHouse_OnLoad:
+	call RustboroCity_DevonsHouse_EventScript_RemoveFollower
+	end
 
 RustboroCity_CuttersHouse_EventScript_Cutter::
 	lock
@@ -62,20 +68,132 @@ RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees:
 	.string "He made his POKéMON use CUT to clear\n"
 	.string "the land of trees.$"
 
+RustboroCity_DevonsHouse_Text_WhyDontYouSitDown:
+	.string "DEVON: You must be tired. Why don't you\n"
+	.string "sit down?$"
+
+RustboroCity_DevonsHouse_Text_OnlyOneChair:
+	.string "I just realized I only have one chair…\p"
+	.string "It's a bit embarrassing. Heh…$"
+
+RustboroCity_DevonsHouse_Text_IllStand:
+	.string "No worries. I'll stand.\p"
+	.string "It's not often I have company.$"
+
+RustboroCity_DevonsHouse_Text_Wait:
+	.string "DEVON: Wait, {PLAYER}!$"
+
+RustboroCity_DevonsHouse_Text_SureDontNeedAnything:
+	.string "Are you sure you don't need anything\n"
+	.string "else?\p"
+	.string "I was a bit worried for you back there.\n"
+	.string "Those strange goons chasing you...\p"
+	.string "What was going on?$"
+
+RustboroDevon_FollowerTextSurfing:
+	.string "DEVON: This surfing thing never gets old!$"
+
+RustboroDevon_FollowerTextBeingATrainer:
+	.string "DEVON: I wonder if it's ever too late\n"
+	.string "to decide to be a TRAINER.\p"
+	.string "It always seemed like something people\n"
+	.string "did their whole lives.\p"
+	.string "Even little kids are better at it than\n"
+	.string "I am. Heh...$"
 `
 
+script RustboroCity_DevonsHouse_EventScript_RemoveFollower {
+	destroyfollowernpc
+	applymovement(LOCALID_RUSTBORO_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome1)
+	waitmovement(LOCALID_RUSTBORO_DEVON)
+	delay(10)
+	applymovement(LOCALID_RUSTBORO_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome2)
+	waitmovement(LOCALID_RUSTBORO_DEVON)
+	delay(10)
+	applymovement(LOCALID_RUSTBORO_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome3)
+	waitmovement(LOCALID_RUSTBORO_DEVON)
+	delay(10)
+	applymovement(LOCALID_PLAYER, RustboroCity_DevonsHouse_Mvmt_PlayerFaceDevon)
+	waitmovement(LOCALID_PLAYER)
+	msgbox(RustboroCity_DevonsHouse_Text_FirstArrival, MSGBOX_AUTOCLOSE)
+	setvar(VAR_DEVONS_HOUSE_STATE, 1)
+	end
+}
+
 script RustboroCity_DevonsHouse_EventScript_Devon {
+	if (var(VAR_DEVONS_HOUSE_STATE) == 1) {
+		msgbox(RustboroCity_DevonsHouse_Text_WhyDontYouSitDown, MSGBOX_NPC)
+		waitmessage
+		applymovement(LOCALID_RUSTBORO_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome3)
+		waitmovement(LOCALID_RUSTBORO_DEVON)
+		applymovement(LOCALID_RUSTBORO_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome1)
+		waitmovement(LOCALID_RUSTBORO_DEVON)
+		msgbox(RustboroCity_DevonsHouse_Text_OnlyOneChair, MSGBOX_AUTOCLOSE)
+		waitmessage
+		delay(15)
+		faceplayer
+		msgbox(RustboroCity_DevonsHouse_Text_IllStand, MSGBOX_AUTOCLOSE)
+	}
+}
+
+script RustboroCity_DevonsHouse_EventScript_DevonWait1 {
 	lockall
+	applymovement(LOCALID_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome2)
+	waitmovement
+	msgbox(RustboroCity_DevonsHouse_Text_Wait, MSGBOX_AUTOCLOSE)
+	waitmessage
+	delay(10)
+	applymovement(LOCALID_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Approach1)
+	waitmovement(LOCALID_DEVON)
+	applymovement(LOCALID_PLAYER, RustboroCity_DevonsHouse_Mvmt_PlayerFaceDevon2)
+	waitmovement(LOCALID_PLAYER)
+	msgbox(RustboroCity_DevonsHouse_Text_SureDontNeedAnything, MSGBOX_AUTOCLOSE)
+	playse(SE_PIN)
+	applymovement(LOCALID_DEVON, Common_Movement_ExclamationMark)
+	waitse
+	msgbox(RustboroCity_DevonsHouse_Text_YoureTheHeir, MSGBOX_AUTOCLOSE)
+	setvar(VAR_DEVONS_HOUSE_STATE, 2)
+	setfollowernpc(localId=LOCALID_RUSTBORO_DEVON, flags=FNPC_LEAVE_ROUTE | FNPC_ALL_WATER, script=RustboroDevon_Follower_Dialogue, battlePartner=PARTNER_DEVON)
 	releaseall
 }
 
-script RustboroCity_DevonsHouse_EventScript_FirstVisit {
+script RustboroCity_DevonsHouse_EventScript_DevonWait2 {
 	lockall
-	applymovement(LOCALID_RUSTBORO_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome)
+	applymovement(LOCALID_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Welcome2)
 	waitmovement
-	msgbox(RustboroCity_DevonsHouse_Text_FirstArrival, MSGBOX_AUTOCLOSE)
+	msgbox(RustboroCity_DevonsHouse_Text_Wait, MSGBOX_AUTOCLOSE)
+	waitmessage
+	delay(10)
+	applymovement(LOCALID_DEVON, RustboroCity_DevonsHouse_Mvmt_Devon_Approach2)
+	waitmovement(LOCALID_DEVON)
+	applymovement(LOCALID_PLAYER, RustboroCity_DevonsHouse_Mvmt_PlayerFaceDevon2)
+	waitmovement(LOCALID_PLAYER)
+	msgbox(RustboroCity_DevonsHouse_Text_SureDontNeedAnything, MSGBOX_AUTOCLOSE)
+	playse(SE_PIN)
+	applymovement(LOCALID_DEVON, Common_Movement_ExclamationMark)
+	waitse
+	msgbox(RustboroCity_DevonsHouse_Text_YoureTheHeir, MSGBOX_AUTOCLOSE)
+	setvar(VAR_DEVONS_HOUSE_STATE, 2)
+	setfollowernpc(localId=LOCALID_RUSTBORO_DEVON, flags=FNPC_LEAVE_ROUTE | FNPC_ALL_WATER, script=RustboroDevon_Follower_Dialogue, battlePartner=PARTNER_DEVON)
 	releaseall
+}
 
+script RustboroDevon_Follower_Dialogue {
+    if (flag(FLAG_FLOATYBALLOON_IS_ACTIVE) == TRUE) {
+        msgbox(RustboroDevon_FollowerTextSurfing, type=MSGBOX_NPC)
+        }
+    else {
+        msgbox(RustboroDevon_FollowerTextBeingATrainer, type=MSGBOX_NPC)
+            }
+}
+
+script RustboroCity_DevonsHouse_EventScript_YoureTheHeir {
+	lockall
+
+	releaseall
+}
+movement RustboroCity_DevonsHouse_Mvmt_PlayerFaceDevon {
+	face_right
 }
 
 script DevonsHouse_Fridge {
@@ -173,7 +291,11 @@ text RustboroCity_DevonsHouse_Text_Plant {
 text RustboroCity_DevonsHouse_Text_FirstArrival {
     format("DEVON: Well, here we are!\n"
     "This is my place.\p"
-    "I know it's not much, but it's home."
+	"We're in the company housing district of RUSTBORO."
+    "It's where all the employees of MAUVILLE MINING live."
+    "Or, former employees, in my case...\p"
+    "I bought the house from the company with my salary money, so they can't take it away from me now."
+    "It's not much, but it's home."
     )
 }
 
@@ -199,13 +321,15 @@ text RustboroCity_DevonsHouse_Text_FirstArrival4 {
     )
 }
 
-text RustboroCity_DevonsHouse_Text_FirstArrival5 {
+text RustboroCity_DevonsHouse_Text_YoureTheHeir {
     format("... ... ...\p"
     "DEVON: So you're the PRINCESS of EVER GRANDE? And you were kidnapped?!\p"
     "By who?"
     "... ... ...\p"
-    "You're saying they looked like mining company employees?!"
-	"That's really strange..."
+    "You're saying they looked like MAUVILLE MINING employees?!"
+	"That's strange... And very bad. I can't imagine how frightening that is."
+    "I hope you know I'd never sell you out. Is there anything I can do to help?"
+    "Maybe there's a way I can help you get back home?"
     )
 }
 
@@ -218,8 +342,20 @@ text RustboroCity_DevonsHouse_Text_FirstArrival6 {
 
 text RustboroCity_DevonsHouse_Text_FirstArrival7 {
     format("DEVON: I got it! We can go to SLATEPORT CITY! They have a ferry service."
-    "Maybe there's one that'll be departing for EVER GRANDE."
+	"It's much more reliable than the one here, what with the MAYOR implulsively controlling everything."
+    "SLATEPORT gets more fares, too. There's bound to be one for EVER GRANDE."
     "I'll get you aboard. And... maybe I can also find a place to go. I really don't want to stay here."
+    )
+}
+
+text RustboroCity_DevonsHouse_Text_FirstArrival8 {
+    format("DEVON: So, what do you say? Do you want to go to SLATEPORT together?"
+	"We can go south to DEWFORD, then take a ferry from there."
+	"Of course, if there's any other way you want to go, I'll follow you."
+	"And I'll help out if you ever need to battle."
+	"Come to think of it, battling through METEOR FALLS like that made me wish I could train with BELDUM more... Maybe I ought to do that."
+	"Maybe being a POKeMON trainer is a better path than working for a company where I have to betray my principles..."
+	"So, what do you say? Do you want to go?"
     )
 }
 
@@ -260,12 +396,31 @@ text RustboroCity_DevonsHouse_Text_DevonsEmerald3 {
 	"Now it's the only memory I have of him..."
 	"Where did you get yours?"
 	"So it was a gift from your father as well. I can tell it must be special to you."
-	"I promise I'll help you get back to your family."
 	)
 }
 
-movement RustboroCity_DevonsHouse_Mvmt_Devon_Welcome {
-	face_right
-	face_down
-	face_left
+movement RustboroCity_DevonsHouse_Mvmt_Devon_Welcome1 {
+	walk_in_place_right
+}
+
+movement RustboroCity_DevonsHouse_Mvmt_Devon_Welcome2 {
+	walk_in_place_down
+}
+
+movement RustboroCity_DevonsHouse_Mvmt_Devon_Welcome3 {
+	walk_in_place_left
+}
+
+movement RustboroCity_DevonsHouse_Mvmt_Devon_Approach1 {
+	walk_down * 3
+}
+
+movement RustboroCity_DevonsHouse_Mvmt_Devon_Approach2 {
+	walk_down * 2
+	walk_left * 1
+	walk_down * 1
+}
+
+movement RustboroCity_DevonsHouse_Mvmt_PlayerFaceDevon2 {
+	walk_in_place_up
 }

@@ -45,7 +45,26 @@
       "dest_warp_id": "7"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DEVONS_HOUSE_STATE",
+      "var_value": "1",
+      "script": "RustboroCity_DevonsHouse_EventScript_DevonWait2"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DEVONS_HOUSE_STATE",
+      "var_value": "1",
+      "script": "RustboroCity_DevonsHouse_EventScript_DevonWait1"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

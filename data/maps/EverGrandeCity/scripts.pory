@@ -42,7 +42,7 @@ EverGrandeCity_Text_CitySign:
 EverGrandeCity_BerryLadyText:
 	.string "I'm a ROYAL GARDENER.\p"
 	.string "These berries are becoming endangered\n" 
-    .string "on the mainland due to harsh industrial\n"
+    .string "on the mainland due to harsh industrial\l"
     .string "practices.\p"
 	.string "But the climate here is just right\n"
     .string "for them to thrive!$"
@@ -162,7 +162,6 @@ script EverGrandeCity_Script_BridgeLady {
 
 script EverGrandeCity_BerryLadyScript {
     lockall
-    faceplayer
     msgbox(EverGrandeCity_BerryLadyText, MSGBOX_NPC)
     releaseall
 }
@@ -263,13 +262,6 @@ text EverGrandeCity_ParkGirl_Yes {
 text EverGrandeCity_TechMan_Text {
     format("I must say, technological advancements continually astound me!\p"
     "Just thirty years ago we all relied on WINGULL post, but now thanks to the electrical telegraph, we can send messages across the continent within minutes!")
-}
-
-text EverGrandeCity_BerryLadyText2 {
-    format("I'm a ROYAL GARDENER.\p"
-           "These berries are becoming endangered on the\n"
-           "mainland due to harsh industrial practices.\l" 
-           "But the climate here is just right for them to thrive!")
 }
 
 text EverGrandeCity_Text_CityCenterKid {

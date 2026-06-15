@@ -22,6 +22,11 @@
       "map": "MAP_RUSTBORO_CITY",
       "offset": -10,
       "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE116",
+      "offset": 40,
+      "direction": "down"
     }
   ],
   "object_events": [
@@ -386,13 +391,6 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 21,
-      "y": 6,
-      "elevation": 0,
-      "dest_map": "MAP_TERRA_CAVE_ENTRANCE",
-      "dest_warp_id": "0"
-    },
-    {
       "x": 36,
       "y": 10,
       "elevation": 0,
@@ -400,18 +398,25 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 46,
-      "y": 9,
+      "x": 21,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RUSTBORO_CAVES_METEOR_FALLS_PATH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 47,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_METEOR_FALLS_BELDUM_CAVES_2",
       "dest_warp_id": "1"
     },
     {
-      "x": 27,
-      "y": 40,
+      "x": 41,
+      "y": 74,
       "elevation": 0,
-      "dest_map": "MAP_EVER_GRANDE_CITY",
-      "dest_warp_id": "6"
+      "dest_map": "MAP_ROUTE116",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [

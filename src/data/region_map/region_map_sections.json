@@ -122,7 +122,7 @@
     },
     {
       "id": "MAPSEC_EVER_GRANDE_CITY",
-      "name": "EVER GRANDE CITY",
+      "name": "Shrine of Origin",
       "x": 27,
       "y": 8,
       "width": 1,
@@ -1230,6 +1230,10 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_RUSTBORO_CAVES",
+      "name": "RUSTBORO CAVES"
     }
   ]
 }

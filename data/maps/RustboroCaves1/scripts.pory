@@ -23,7 +23,7 @@ RustboroCaves1_Movement_PlayerStepOffTruck:
 `
 
 script RustboroCaves1_EventScript_Driver {
-    trainerbattle_single(trainer=TRAINER_GRUNT_AQUA_HIDEOUT_1, 
+    trainerbattle_single(trainer=TRAINER_GOON_UNK_TUNNEL_1, 
                          intro_text=Unknown_Tunnel_TruckDriverIntroText, 
                          lose_text=Unknown_Tunnel_TruckDriverLoseText, 
                          event_script=RustboroCaves1_EventScript_DefeatedDriver)
@@ -39,7 +39,7 @@ script RustboroCaves1_EventScript_DefeatedDriver {
 }
 
 script RustboroCaves1_EventScript_Goon1 {
-    trainerbattle_single(trainer=TRAINER_GRUNT_AQUA_HIDEOUT_2,
+    trainerbattle_single(trainer=TRAINER_GOON_UNK_TUNNEL_2,
                          intro_text=Unknown_Tunnel_Goon1IntroText, 
                          lose_text=Unknown_Tunnel_Goon1LoseText, 
                          event_script=RustboroCaves1_EventScript_DefeatedGoon1)

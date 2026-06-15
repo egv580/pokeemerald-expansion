@@ -4,7 +4,7 @@ Unknown_Tunnel2_MapScripts::
 `
 
 script Unknown_Tunnel_Room2_Goon1_Script {
-trainerbattle_single(trainer=TRAINER_GRUNT_AQUA_HIDEOUT_3, 
+trainerbattle_single(trainer=TRAINER_GOON_UNK_TUNNEL_3, 
                          intro_text=Unknown_Tunnel_Room2_Goon1_Intro_Text, 
                          lose_text=Unknown_Tunnel_Room2_Goon1_Lose_Text
                          event_script=Unknown_Tunnel_Room2_Goon1_After_Defeat

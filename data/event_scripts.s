@@ -1181,3 +1181,19 @@ EventScript_VsSeekerChargingDone::
 	.include "data/maps/UltraDeepSea_Entrance/scripts.inc"
 
 	.include "data/maps/UnknownTunnelBossRoom/scripts.inc"
+
+	.include "data/maps/RustboroCaves_MeteorFallsPath/scripts.inc"
+
+	.include "data/maps/RustboroCaves_MeteorFallsPath_B1F/scripts.inc"
+
+	.include "data/maps/RustboroCaves2/scripts.inc"
+
+	.include "data/maps/EverGrandeCave1/scripts.inc"
+
+	.include "data/maps/EverGrandeCave2/scripts.inc"
+
+	.include "data/maps/EverGrandeCaves3/scripts.inc"
+
+	.include "data/maps/EverGrandeCave2_5/scripts.inc"
+
+	.include "data/maps/EverGrandeCave4/scripts.inc"

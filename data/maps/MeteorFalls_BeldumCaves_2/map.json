@@ -16,8 +16,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELDUM)",
-      "x": 14,
-      "y": 13,
+      "x": 17,
+      "y": 17,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -29,8 +29,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELDUM)",
-      "x": 24,
-      "y": 10,
+      "x": 27,
+      "y": 14,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -42,20 +42,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELDUM)",
-      "x": 15,
-      "y": 4,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELDUM)",
-      "x": 8,
+      "x": 18,
       "y": 8,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -68,8 +55,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELDUM)",
-      "x": 21,
-      "y": 23,
+      "x": 11,
+      "y": 10,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -81,8 +68,34 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELDUM)",
-      "x": 22,
-      "y": 14,
+      "x": 24,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELDUM)",
+      "x": 25,
+      "y": 21,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELDUM)",
+      "x": 11,
+      "y": 24,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -95,18 +108,25 @@
   ],
   "warp_events": [
     {
-      "x": 25,
-      "y": 28,
+      "x": 28,
+      "y": 32,
       "elevation": 0,
       "dest_map": "MAP_METEOR_FALLS_NEW_AREAS",
       "dest_warp_id": "1"
     },
     {
-      "x": 11,
-      "y": 3,
+      "x": 14,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_ROUTE115",
       "dest_warp_id": "3"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_RUSTBORO_CAVES_METEOR_FALLS_PATH_B1F",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
