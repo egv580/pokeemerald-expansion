@@ -1,5 +1,5 @@
 raw `
-.set LOCALID_CLYDE, 7
+.set LOCALID_CLYDE, 6
 .set LOCALID_DUKE, 30
 
 EverGrandeCity_MapScripts::
