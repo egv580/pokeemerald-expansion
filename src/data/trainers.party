@@ -120,8 +120,8 @@ Slugma
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Geodude
-Level: 5
+Slakoth
+Level: 4
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GOON_UNK_TUNNEL_3 ===
@@ -135,21 +135,21 @@ AI: Check Bad Move
 Makuhita
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Strength
-- Rock Smash
+- MOVE_STRENGTH
+- MOVE_ROCK_SMASH
 
 Abra
-Level: 2
+Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Flash
+- MOVE_FLASH
 
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_4 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Carvanha
@@ -157,11 +157,11 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_1 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Poochyena
@@ -169,11 +169,11 @@ Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_2 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Carvanha
@@ -181,11 +181,11 @@ Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_3 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Zubat
@@ -225,11 +225,11 @@ Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_PETALBURG_WOODS ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Poochyena
@@ -286,11 +286,11 @@ Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_4 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Carvanha
@@ -310,11 +310,11 @@ Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_RUSTURF_TUNNEL ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Poochyena
@@ -322,11 +322,11 @@ Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_1 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Zubat
@@ -338,11 +338,11 @@ Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_2 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Poochyena
@@ -354,11 +354,11 @@ Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_3 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Poochyena
@@ -374,11 +374,11 @@ Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MUSEUM_1 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Carvanha
@@ -386,11 +386,11 @@ Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MUSEUM_2 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Zubat
@@ -402,7 +402,7 @@ Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_1 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -414,11 +414,11 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_1 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Zubat
@@ -426,11 +426,11 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_2 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Carvanha
@@ -438,11 +438,11 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_3 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Poochyena
@@ -454,11 +454,11 @@ Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_4 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Carvanha
@@ -466,11 +466,11 @@ Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_5 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Carvanha
@@ -478,11 +478,11 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_6 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Zubat
@@ -510,7 +510,7 @@ Name: MATT
 Class: Aqua Admin
 Pic: Aqua Admin M
 Gender: Male
-Music: Magma
+Music: Aqua
 Items: Super Potion
 AI: Basic Trainer
 
@@ -539,7 +539,7 @@ Name: SHELLY
 Class: Aqua Admin
 Pic: Aqua Admin F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Basic Trainer
 
 Carvanha
@@ -555,7 +555,7 @@ Name: SHELLY
 Class: Aqua Admin
 Pic: Aqua Admin F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Basic Trainer
 
 Sharpedo
@@ -571,7 +571,7 @@ Name: ARCHIE
 Class: Aqua Leader
 Pic: Aqua Leader Archie
 Gender: Male
-Music: Magma
+Music: Aqua
 Items: Super Potion / Super Potion
 AI: Basic Trainer
 
@@ -889,6 +889,7 @@ Class: Interviewer
 Pic: Interviewer
 Gender: Male
 Music: Interviewer
+Double Battle: Yes
 AI: Check Bad Move
 
 Magnemite
@@ -905,6 +906,7 @@ Class: Interviewer
 Pic: Interviewer
 Gender: Male
 Music: Interviewer
+Double Battle: Yes
 AI: Check Bad Move
 
 Magnemite
@@ -921,6 +923,7 @@ Class: Interviewer
 Pic: Interviewer
 Gender: Male
 Music: Interviewer
+Double Battle: Yes
 AI: Check Bad Move
 
 Magneton
@@ -937,6 +940,7 @@ Class: Interviewer
 Pic: Interviewer
 Gender: Male
 Music: Interviewer
+Double Battle: Yes
 AI: Check Bad Move
 
 Magneton
@@ -953,6 +957,7 @@ Class: Interviewer
 Pic: Interviewer
 Gender: Male
 Music: Interviewer
+Double Battle: Yes
 AI: Check Bad Move
 
 Magneton
@@ -969,6 +974,7 @@ Class: Interviewer
 Pic: Interviewer
 Gender: Male
 Music: Interviewer
+Double Battle: Yes
 AI: Check Bad Move
 
 Magneton
@@ -2050,7 +2056,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Water Pulse
 
 === TRAINER_GRUNT_SPACE_CENTER_2 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -2395,7 +2401,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_WINSTON_1 ===
 Name: WINSTON
-Class: Rich Boy
+Class: Expert
 Pic: Rich Boy
 Gender: Male
 Music: Rich
@@ -2405,6 +2411,43 @@ AI: Check Bad Move
 Zigzagoon @ Nugget
 Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_CLYDE_1 ===
+Name: CLYDE
+Class: Rich Boy
+Pic: Rich Boy
+Gender: Male
+Music: Rich
+AI: Check Bad Move
+
+Mr. Mime (M)
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 10 SpA / 0 SpD / 0 Spe
+
+
+=== TRAINER_BRANCH_LEADER ===
+Name: DERRICK
+Class: Branch Leader
+Pic: Magma Admin
+Gender: Male
+Music: Magma
+AI: Check Bad Move
+
+Machop (M)
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Revenge
+- Leer
+- Low Kick
+- Dig
+
+Lombre (M)
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 10 SpD / 0 Spe
+- Astonish
+- Growl
+- Absorb
+- Water Pulse
 
 === TRAINER_MOLLIE ===
 Name: MOLLIE
@@ -2532,7 +2575,7 @@ Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_CHIMNEY_1 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
@@ -3199,11 +3242,11 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Screech
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_7 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Poochyena
@@ -3215,11 +3258,11 @@ Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_8 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Carvanha
@@ -4780,6 +4823,7 @@ Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
+Double Battle: Yes
 AI: Basic Trainer
 
 Claydol
@@ -5073,6 +5117,7 @@ Class: Sr And Jr
 Pic: Sr And Jr
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Spinda
@@ -5097,6 +5142,7 @@ Class: Sr And Jr
 Pic: Sr And Jr
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Zigzagoon
@@ -5120,6 +5166,7 @@ Class: Sr And Jr
 Pic: Sr And Jr
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Zigzagoon
@@ -5143,6 +5190,7 @@ Class: Sr And Jr
 Pic: Sr And Jr
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Zigzagoon
@@ -5166,6 +5214,7 @@ Class: Sr And Jr
 Pic: Sr And Jr
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Linoone
@@ -5189,6 +5238,7 @@ Class: Sr And Jr
 Pic: Sr And Jr
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Linoone
@@ -8300,6 +8350,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Plusle
@@ -8316,6 +8367,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Plusle
@@ -8332,6 +8384,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Seedot
@@ -8348,6 +8401,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Beautifly
@@ -8364,6 +8418,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Plusle
@@ -8380,6 +8435,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Duskull
@@ -8400,6 +8456,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Plusle
@@ -8416,6 +8473,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Plusle
@@ -8440,6 +8498,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Plusle
@@ -9929,11 +9988,11 @@ Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_5 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt M
 Gender: Male
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Mightyena
@@ -9945,11 +10004,11 @@ Level: 35
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_GRUNT_UNUSED ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Aqua Grunt F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Wailmer
@@ -9961,11 +10020,11 @@ Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Wailmer
@@ -9977,7 +10036,7 @@ Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_JAGGED_PASS ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -10103,7 +10162,7 @@ Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_CHIMNEY_2 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -10187,7 +10246,7 @@ Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_3 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
@@ -10203,7 +10262,7 @@ Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_4 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -10215,7 +10274,7 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_5 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -10227,7 +10286,7 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_6 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -10239,7 +10298,7 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_7 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -10323,11 +10382,11 @@ Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_5 ===
-Name: GOON
+Name: GRUNT
 Class: Mining
 Pic: Aqua Grunt F
 Gender: Female
-Music: Magma
+Music: Aqua
 AI: Check Bad Move
 
 Zubat
@@ -11105,6 +11164,7 @@ Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
+Double Battle: Yes
 AI: Check Bad Move
 
 Delcatty
@@ -11121,6 +11181,7 @@ Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
+Double Battle: Yes
 AI: Check Bad Move
 
 Luvdisc
@@ -11137,6 +11198,7 @@ Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
+Double Battle: Yes
 AI: Check Bad Move
 
 Volbeat
@@ -11153,6 +11215,7 @@ Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
+Double Battle: Yes
 AI: Check Bad Move
 
 Volbeat
@@ -11169,6 +11232,7 @@ Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
+Double Battle: Yes
 AI: Check Bad Move
 
 Volbeat
@@ -11185,6 +11249,7 @@ Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
+Double Battle: Yes
 AI: Check Bad Move
 
 Volbeat
@@ -11201,6 +11266,7 @@ Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
+Double Battle: Yes
 AI: Check Bad Move
 
 Volbeat
@@ -11912,6 +11978,7 @@ Class: Twins
 Pic: Twins
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Spinda
@@ -11928,6 +11995,7 @@ Class: Sr And Jr
 Pic: Sr And Jr
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Swablu
@@ -11952,6 +12020,7 @@ Class: Sr And Jr
 Pic: Sr And Jr
 Gender: Male
 Music: Twins
+Double Battle: Yes
 AI: Check Bad Move
 
 Roselia
@@ -11976,6 +12045,7 @@ Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
+Double Battle: Yes
 AI: Check Bad Move
 
 Dustox
@@ -12000,6 +12070,7 @@ Class: Old Couple
 Pic: Old Couple
 Gender: Male
 Music: Intense
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -12024,6 +12095,7 @@ Class: Old Couple
 Pic: Old Couple
 Gender: Male
 Music: Intense
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -12048,6 +12120,7 @@ Class: Old Couple
 Pic: Old Couple
 Gender: Male
 Music: Intense
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -12072,6 +12145,7 @@ Class: Old Couple
 Pic: Old Couple
 Gender: Male
 Music: Intense
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
 Medicham
@@ -12096,6 +12170,7 @@ Class: Old Couple
 Pic: Old Couple
 Gender: Male
 Music: Intense
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -12120,6 +12195,7 @@ Class: Sis And Bro
 Pic: Sis And Bro
 Gender: Male
 Music: Swimmer
+Double Battle: Yes
 AI: Check Bad Move
 
 Azumarill
@@ -12136,6 +12212,7 @@ Class: Sis And Bro
 Pic: Sis And Bro
 Gender: Male
 Music: Swimmer
+Double Battle: Yes
 AI: Check Bad Move
 
 Chinchou
@@ -12152,6 +12229,7 @@ Class: Sis And Bro
 Pic: Sis And Bro
 Gender: Male
 Music: Swimmer
+Double Battle: Yes
 AI: Check Bad Move
 
 Chinchou
@@ -12168,6 +12246,7 @@ Class: Sis And Bro
 Pic: Sis And Bro
 Gender: Male
 Music: Swimmer
+Double Battle: Yes
 AI: Check Bad Move
 
 Lanturn
@@ -12184,6 +12263,7 @@ Class: Sis And Bro
 Pic: Sis And Bro
 Gender: Male
 Music: Swimmer
+Double Battle: Yes
 AI: Check Bad Move
 
 Lanturn
@@ -12200,6 +12280,7 @@ Class: Sis And Bro
 Pic: Sis And Bro
 Gender: Male
 Music: Swimmer
+Double Battle: Yes
 AI: Check Bad Move
 
 Lanturn
@@ -12216,6 +12297,7 @@ Class: Sis And Bro
 Pic: Sis And Bro
 Gender: Male
 Music: Swimmer
+Double Battle: Yes
 AI: Check Bad Move
 
 Goldeen
@@ -12564,7 +12646,7 @@ Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_1 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12576,7 +12658,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_2 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12588,7 +12670,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_3 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12600,7 +12682,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_4 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12616,7 +12698,7 @@ Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_5 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12632,7 +12714,7 @@ Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_6 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12644,7 +12726,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_7 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12656,7 +12738,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_8 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12668,7 +12750,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_9 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12680,7 +12762,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_10 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12692,7 +12774,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_11 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12704,7 +12786,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_12 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12716,7 +12798,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_13 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
@@ -12728,7 +12810,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_14 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
@@ -12740,7 +12822,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
@@ -12752,7 +12834,7 @@ Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_16 ===
-Name: GOON
+Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
@@ -13402,6 +13484,7 @@ Pic: Leader Roxanne
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Golem
@@ -13443,6 +13526,7 @@ Pic: Leader Roxanne
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Omanyte
@@ -13492,6 +13576,7 @@ Pic: Leader Roxanne
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Omastar
@@ -13541,6 +13626,7 @@ Pic: Leader Roxanne
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Aerodactyl
@@ -13598,6 +13684,7 @@ Pic: Leader Brawly
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Machamp @ Sitrus Berry
@@ -13639,6 +13726,7 @@ Pic: Leader Brawly
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Machamp @ Sitrus Berry
@@ -13680,6 +13768,7 @@ Pic: Leader Brawly
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Hitmonchan
@@ -13729,6 +13818,7 @@ Pic: Leader Brawly
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Hitmonlee
@@ -13786,6 +13876,7 @@ Pic: Leader Wattson
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Mareep
@@ -13827,6 +13918,7 @@ Pic: Leader Wattson
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Pikachu
@@ -13876,6 +13968,7 @@ Pic: Leader Wattson
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Raichu
@@ -13925,6 +14018,7 @@ Pic: Leader Wattson
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Electabuzz
@@ -13982,6 +14076,7 @@ Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Magcargo @ White Herb
@@ -14023,6 +14118,7 @@ Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Growlithe
@@ -14072,6 +14168,7 @@ Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Houndour
@@ -14129,6 +14226,7 @@ Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Arcanine
@@ -14186,6 +14284,7 @@ Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Chansey
@@ -14227,6 +14326,7 @@ Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Slaking @ Sitrus Berry
@@ -14276,6 +14376,7 @@ Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Slaking @ Sitrus Berry
@@ -14325,6 +14426,7 @@ Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Slaking @ Sitrus Berry
@@ -14382,6 +14484,7 @@ Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer / Risky
 
 Dratini @ Sitrus Berry
@@ -14431,6 +14534,7 @@ Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer / Risky
 
 Hoothoot
@@ -14488,6 +14592,7 @@ Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer / Risky
 
 Noctowl
@@ -14545,6 +14650,7 @@ Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer / Risky
 
 Noctowl
@@ -14602,6 +14708,7 @@ Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Slowpoke
@@ -14651,6 +14758,7 @@ Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Drowzee
@@ -14708,6 +14816,7 @@ Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Hypno
@@ -14765,6 +14874,7 @@ Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Hypno
@@ -14822,6 +14932,7 @@ Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Poliwag
@@ -14871,6 +14982,7 @@ Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Poliwhirl
@@ -14920,6 +15032,7 @@ Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Lapras
@@ -14977,6 +15090,7 @@ Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
+Double Battle: Yes
 AI: Basic Trainer
 
 Lapras
@@ -16030,27 +16144,3 @@ Music: Male
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_BRANCH_LEADER ===
-Name: DERRICK
-Class: Branch Leader
-Pic: Magma Admin
-Gender: Male
-Music: Magma
-AI: Check Bad Move
-
-Machop (M)
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Revenge
-- Leer
-- Low Kick
-- Dig
-
-Lombre (M)
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 10 SpD / 0 Spe
-- Astonish
-- Growl
-- Absorb
-- Water Pulse

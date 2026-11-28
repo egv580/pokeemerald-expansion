@@ -84,7 +84,9 @@ text EverGrandeCity_Make_Devon_Wait_Text {
 }
 
 text EverGrandeCity_ParkSign {
-    format("PALACE GARDENS")
+    format("PALACE GARDENS\p"
+    "POKéMON battling prohibited."
+    )
 }
 
 text EverGrandeCity_HouseSign {
@@ -209,6 +211,7 @@ script EverGrandeCity_Temp_TruckWarp {
 
 movement ClydeLoseStepBack {
     walk_up
+    faceplayer
 }
 
 text EverGrandeCity_CliffMan1 {
@@ -230,7 +233,7 @@ text EverGrandeCity_Text_Clyde_DontChallenge {
 }
 
 text EverGrandeCity_Text_Clyde_AcceptChallenge {
-    format("???: You're right, I do have a POKeMON of my own.\p"
+    format("???: You're right, I do have a POKéMON of my own.\p"
     "My family considers battling to be a low-class sport, but they're not here right now.\p"
     "So bring it!")
 }
@@ -248,7 +251,7 @@ text EverGrandeCity_Wingull {
 }
 
 text EverGrandeCity_ParkGirl_1 {
-    format("Hey, want to hear a secret? I'll tell you if you don't tell anyone else!")
+    format("GIRL: Hey, want to hear a secret? I'll tell you if you don't tell anyone else!")
 }
 
 text EverGrandeCity_ParkGirl_No {
@@ -256,7 +259,7 @@ text EverGrandeCity_ParkGirl_No {
 }
 
 text EverGrandeCity_ParkGirl_Yes {
-    format("I used to be really afraid of wild POKéMON. And people too, kind of... But after I started battling here with my ZIGZAGOON, I realized how strong I could be. Sometimes it seems like you're up against someone who's a lot scarier and stronger than you, but if you choose to fight back, you might just win!")
+    format("GIRL: I used to be really afraid of wild POKéMON. And people too, kind of... But after I started battling here with my ZIGZAGOON, I realized how strong I could be. Sometimes it seems like you're up against someone who's a lot scarier and stronger than you, but if you choose to fight back, you might just win!")
 }
 
 text EverGrandeCity_TechMan_Text {
@@ -283,6 +286,8 @@ text EverGrandeCity_Text_BridgeLady {
 text Clyde_Postbattle_Outro_Text {
     format("???: No... that can't be!\p"
     "It's just because they got you a good POKéMON.\n"
-    "Obviously, you got an expensive POKéMON for your birthday and it did all the work for you!"
+    "Obviously, you got an expensive POKéMON\l" 
+    "for your birthday and it did all\l"
+    "the work for you!\p"
     "You're just spoiled and airheaded!")
 }
