@@ -97,11 +97,11 @@ MovePlayerBackIntoRoom::
 # 50 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
 	lockall
 # 51 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
-	msgbox MovePlayerBackIntoRoom_Text_0, type = MSGBOX_AUTOCLOSE
-# 52 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
-	waitmessage
-# 53 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
 	applymovement OBJ_EVENT_ID_PLAYER, GoBackIntoRoom
+# 52 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
+	msgbox MovePlayerBackIntoRoom_Text_0, type = MSGBOX_AUTOCLOSE
+# 53 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
+	waitmessage
 # 54 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
 	releaseall
 	return
@@ -1009,7 +1009,7 @@ PokemonRoom_EventScript_Father_Text_0:
 	.string "FATHER: Choose, my child!$"
 
 MovePlayerBackIntoRoom_Text_0:
-# 51 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
+# 52 "data/maps/EverGrandeCity_Palace_PokemonRoom/scripts.pory"
 	.string "(I should choose something, at least to\n"
 	.string "make Father happy...)$"
 

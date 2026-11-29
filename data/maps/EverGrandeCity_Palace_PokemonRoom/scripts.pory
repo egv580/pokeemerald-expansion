@@ -48,9 +48,9 @@ script PokemonRoom_EventScript_Father_2 {
 
 script MovePlayerBackIntoRoom {
     lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, GoBackIntoRoom)
     msgbox(format("(I should choose something, at least to make Father happy...)"), type=MSGBOX_AUTOCLOSE)
     waitmessage
-    applymovement(OBJ_EVENT_ID_PLAYER, GoBackIntoRoom)
     releaseall
 }
 

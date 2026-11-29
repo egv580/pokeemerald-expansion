@@ -59,7 +59,7 @@ movement EverGrandeCity_PalaceHallway_Intro_Movement_Player_1 {
 
 movement EverGrandeCity_PalaceHallway_Intro_Movement_Player_2 {
     walk_right * 14
-    walk_up * 3
+    walk_up * 4
 }
 
 movement EverGrandeCity_PalaceHallway_Intro_Movement_Father_2 {

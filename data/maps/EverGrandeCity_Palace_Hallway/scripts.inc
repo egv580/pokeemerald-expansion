@@ -139,6 +139,8 @@ EverGrandeCity_PalaceHallway_Intro_Movement_Player_2:
 	walk_up
 # 62 "data/maps/EverGrandeCity_Palace_Hallway/scripts.pory"
 	walk_up
+# 62 "data/maps/EverGrandeCity_Palace_Hallway/scripts.pory"
+	walk_up
 	step_end
 
 # 65 "data/maps/EverGrandeCity_Palace_Hallway/scripts.pory"

@@ -168,7 +168,7 @@ script EverGrandeCity_BerryLadyScript {
 
 
 script EverGrandeCity_Clyde_Garden {
-    lockall
+    lock
     faceplayer
     msgbox(EverGrandeCity_Text_Clyde_Garden, type=MSGBOX_NPC)
     msgbox("Challenge this guy?", type=MSGBOX_YESNO)
@@ -184,22 +184,40 @@ script EverGrandeCity_Clyde_Garden {
         waitmessage
         applymovement(6, EverGrandeCity_Clyde_DontChallenge_Movement)
     }
-    releaseall
+    release
 }
 
 movement EverGrandeCity_Clyde_DontChallenge_Movement {
     face_up
 }
 
+movement EverGrandeCity_Movement_Duke_ConfrontClyde{
+    walk_right * 9
+}
+
+movement EverGrandeCity_Movement_BothLookAtDuke{
+    face_left
+}
+
 script EverGrandeCity_Battle_Clyde {
     trainerbattle_single(trainer=TRAINER_CLYDE_1, intro_text=EverGrandeCity_Text_Clyde_AcceptChallenge, lose_text=ClydeLoseText1)
-    applymovement(6, ClydeLoseStepBack)
+    //applymovement(6, ClydeLoseStepBack)
     msgbox(Clyde_Postbattle_Outro_Text, type=MSGBOX_AUTOCLOSE)
 }
 
 script Clyde_Postbattle_Outro {
-    applymovement(6, ClydeLoseStepBack)
     msgbox(Clyde_Postbattle_Outro_Text, type=MSGBOX_AUTOCLOSE)
+    msgbox(Duke_Intro_Call_Clyde, type=MSGBOX_DEFAULT)
+    waitmessage
+    clearflag(FLAG_HIDE_EVERGRANDE_GARDEN_DUKE)
+    applymovement(6, EverGrandeCity_Movement_BothLookAtDuke)
+    waitmovement(6)
+    applymovement(LOCALID_PLAYER, EverGrandeCity_Movement_BothLookAtDuke)
+    waitmovement(LOCALID_PLAYER)
+    applymovement(29, EverGrandeCity_Movement_Duke_ConfrontClyde)
+    waitmovement(29)
+    msgbox(Duke_Intro_Text_Girl, type=MSGBOX_AUTOCLOSE)
+    msgbox(Duke_Intro_Text_Continue, type=MSGBOX_AUTOCLOSE)
 }
 
 script EverGrandeCity_Temp_TruckWarp {
@@ -208,8 +226,8 @@ script EverGrandeCity_Temp_TruckWarp {
 }
 
 movement ClydeLoseStepBack {
-    walk_up
-    faceplayer
+    walk_slow_up
+    face_down
 }
 
 text EverGrandeCity_CliffMan1 {
@@ -282,10 +300,44 @@ text EverGrandeCity_Text_BridgeLady {
 }
 
 text Clyde_Postbattle_Outro_Text {
-    format("???: No... that can't be!\p"
-    "It's just because they got you a good POKéMON.\n"
-    "Obviously, you got an expensive POKéMON\l" 
+    format("???: No... that can't be!\n"
+    "It's just because they got you a good POKéMON.\p"
+    "Obviously you got an expensive POKéMON\n" 
     "for your birthday and it did all\l"
-    "the work for you!\p"
-    "You're just spoiled and airheaded!")
+    "the work for you.\p"
+    "You're just spoiled and airheaded!$")
+}
+
+text Duke_Intro_Call_Clyde {
+    format("???: CLYDE!")
+}
+
+text Duke_Intro_Text_Girl {
+    format("???: What is the meaning of this?\p" 
+    "That's no way to talk to the PRINCESS,\n"
+    "what more, as a guest at her celebration!\p"
+    "And palace gardens are hardly the place to\n"
+    "let your POKéMON loose on someone else's.$"
+    )
+}
+
+text Duke_Intro_Text_Boy {
+    format("???: What is the meaning of this?\p" 
+    "That's no way to talk to the PRINCE,\n"
+    "what more, as a guest at his celebration!\p"
+    "And palace gardens are hardly the place to\n"
+    "let your POKéMON loose on someone else's.$"
+    )
+}
+
+text Duke_Intro_Text_Continue {
+    format("Forgive my son. 
+    You probably don't remember me - the last time we talked, you were just a small child!
+    I'm CARLSTON, DUKE of EVER GRANDE. I'm one of your FATHER's vassals. 
+    In other words, we're practically family! 
+    As for CLYDE, it's time he gets a look around the palace and meets everyone formally. 
+    He's coming of age too in a couple months. 
+    Well, I have a lot of people I still need to speak to, your FATHER included. 
+    We'll see you at the dinner tonight! 
+    And by the way, happy birthday!")
 }

@@ -17,11 +17,11 @@ gText_Birch_Pokemon::
 gText_Birch_MainSpeech::
 	.string "But one day, it was brought to ruin.\p"
 	.string "It was destroyed...\n"
-	.string "all due to the hubris of a few.\l"
+	.string "all due to the hubris of a few.\p"
 	.string "It would never recover its former glory.\p"
 	.string "But don't look at me like that - \n"
-	.string "it's not a sad story!\l"
-	.string "Rather, it's the story of friendship,\l"
+	.string "it's not a sad story!\p"
+	.string "Rather, it's the story of friendship,\n"
 	.string "and of how something new emerged from\l"
 	.string "the ruins.\p"
 	.string "Sit down a moment.\n"
@@ -34,24 +34,24 @@ gText_Birch_AndYouAre::
 	.string "$"
 
 gText_Birch_BoyOrGirl::
-	.string "Are you a boy?\n"
-	.string "Or are you a girl?$"
+	.string "<Recall your image.>"
+	.string "$"
 
 gText_Birch_WhatsYourName::
-	.string "All right.\n"
-	.string "What's your name?$"
+	.string "<Recall your name.>"
+	.string "$"
 
 gText_Birch_SoItsPlayer::
-	.string "So it's {PLAYER}{KUN}?$"
+	.string "<Was it {PLAYER}{KUN}?>"
+	.string "$"
 
 gText_Birch_YourePlayer::
-	.string "Ah, okay!\p"
-	.string "You're {PLAYER}{KUN} who's moving to my\n"
-	.string "hometown of LITTLEROOT.\l"
-	.string "I get it now!\p"
+	.string "Yes...\p"
+	.string "The story began with {PLAYER}{KUN},\n"
+	.string "the young PRINCESS."
 	.string "$"
 
 gText_Birch_AreYouReady::
-	.string "All right, are you ready?\p"
-	.string "Come see me in my POKéMON LAB.\p"
+	.string "It started as a day like any other.\p"
+	.string "But also a day like no other...\n"
 	.string "$"
