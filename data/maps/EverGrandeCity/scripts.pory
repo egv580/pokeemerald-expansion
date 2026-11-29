@@ -1,6 +1,4 @@
 raw `
-.set LOCALID_CLYDE, 6
-.set LOCALID_DUKE, 30
 
 EverGrandeCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_OnTransition
@@ -184,7 +182,7 @@ script EverGrandeCity_Clyde_Garden {
     else {
 		msgbox(EverGrandeCity_Text_Clyde_DontChallenge, MSGBOX_DEFAULT)
         waitmessage
-        applymovement(LOCALID_CLYDE, EverGrandeCity_Clyde_DontChallenge_Movement)
+        applymovement(6, EverGrandeCity_Clyde_DontChallenge_Movement)
     }
     releaseall
 }
@@ -195,12 +193,12 @@ movement EverGrandeCity_Clyde_DontChallenge_Movement {
 
 script EverGrandeCity_Battle_Clyde {
     trainerbattle_single(trainer=TRAINER_CLYDE_1, intro_text=EverGrandeCity_Text_Clyde_AcceptChallenge, lose_text=ClydeLoseText1)
-    applymovement(LOCALID_CLYDE, ClydeLoseStepBack)
+    applymovement(6, ClydeLoseStepBack)
     msgbox(Clyde_Postbattle_Outro_Text, type=MSGBOX_AUTOCLOSE)
 }
 
 script Clyde_Postbattle_Outro {
-    applymovement(LOCALID_CLYDE, ClydeLoseStepBack)
+    applymovement(6, ClydeLoseStepBack)
     msgbox(Clyde_Postbattle_Outro_Text, type=MSGBOX_AUTOCLOSE)
 }
 
